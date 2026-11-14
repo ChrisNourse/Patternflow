@@ -29,7 +29,7 @@ def mat(name, color, rough=0.5, metal=0.0, emit=0.0, spec=0.5):
     return m
 M = {
  "shell": mat("printed_shell", "#2f3640", 0.6, 0.0, 0.0, 0.3), "cover": mat("printed_cover", "#4d5764", 0.6, 0.0, 0.0, 0.3),
- "knob": mat("knob", "#eef1f4", 0.35), "stainless": mat("stainless", "#d6d9dc", 0.28, 1.0),
+ "knob": mat("knob", "#eef1f4", 0.35), "glow": mat("glow_ring", "#59e6ff", 0.3, 0.0, 2.6), "stainless": mat("stainless", "#d6d9dc", 0.28, 1.0),
  "brass": mat("brass", "#c8a24a", 0.3, 1.0), "zinc": mat("zinc", "#c9ced4", 0.3, 1.0),
  "rubber": mat("rubber", "#0c0c0d", 0.9), "pcb": mat("pcb", "#101418", 0.45), "ledface": mat("led_face", "#030304", 0.55, 0.0, 0.0, 0.2),
  "panelshell": mat("panel_shell", "#23272d", 0.7), "conn": mat("connector", "#0b0b0c", 0.5), "green": mat("terminal", "#1f7a3e", 0.5),
@@ -41,6 +41,7 @@ def pick(o):
     if p.startswith(("display_frame", "control_tower", "left_foot")): return M["shell"]
     if p.startswith("tower_rear_cover"): return M["cover"]
     if p.startswith("knob"): return M["knob"]
+    if p.startswith("glow_ring"): return M["glow"]
     if p.startswith("display_demo_pattern"): return None
     if p.startswith(("panel_screw", "joint_screw", "foot_screw", "cover_screw", "usb_screw")): return M["stainless"]
     if p.startswith("usb_c_panel_mount"): return M["zinc"] if n.startswith(("nut", "usb_c_port")) else M["conn"]
@@ -148,8 +149,8 @@ def hide(names, h=True):
 TX = 120
 RULES = [("led_panel", (0, -150, 0)), ("display_demo_pattern", (0, -150, 0)), ("matrixportal", (0, -70, 0)), ("panel_screw", (0, 60, 0)),
  ("control_tower", (TX, 0, 0)), ("tower_rear_cover", (TX, 150, 0)), ("cover_screw", (TX, 195, 0)), ("usb_screw", (TX, 195, 0)), ("usb_c_panel_mount", (TX, 118, 0)),
- ("quad_encoder", (TX, 105, 0)), ("encoder_nut_washer", (TX, -32, 0)), ("sanwa", (TX, 0, 75)), ("joint_screw", (TX + 95, 0, 0)),
- ("Bumpers 10 mm - tower", (TX, 0, -35)), ("left_foot", (-40, 0, -110)), ("foot_screw", (-40, 0, -165)), ("Bumpers 10 mm - foot", (-40, 0, -145)), ("knob", (TX, -70, 0))]
+ ("quad_encoder", (TX, 105, 0)), ("glow_ring", (TX, -28, 0)), ("encoder_nut_washer", (TX, -52, 0)), ("sanwa", (TX, 0, 75)), ("joint_screw", (TX + 95, 0, 0)),
+ ("Bumpers 10 mm - tower", (TX, 0, -35)), ("left_foot", (-40, 0, -110)), ("foot_screw", (-40, 0, -165)), ("Bumpers 10 mm - foot", (-40, 0, -145)), ("knob", (TX, -88, 0))]
 REAR_FOOT = {"left_foot": (0, 0, -45), "foot_screw": (0, 0, -85), "Bumpers 10 mm - foot": (0, 0, -72)}
 def ex_moves(rear):
     out = {}
@@ -167,7 +168,7 @@ def ex_moves(rear):
         out[n] = mv
     return out
 CALL = [("display_frame:1", 1), ("led_panel:1", 2), ("matrixportal_s3:1", 3), ("control_tower:1", 4), ("tower_rear_cover:1", 5),
- ("left_foot:1", 6), ("knob:1", 7), ("quad_encoder_5752:1", 8), ("sanwa_obsf30:1", 9), ("encoder_nut_washer_m7:1", 10), ("usb_c_panel_mount:1", 11),
+ ("left_foot:1", 6), ("knob:1", 7), ("quad_encoder_5752:1", 8), ("sanwa_obsf30:1", 9), ("encoder_nut_washer_m7:1", 10), ("usb_c_panel_mount:1", 11), ("glow_ring:1", 17),
  ("panel_screw_1:1", 12), ("joint_screw_1:1", 13), ("foot_screw_1:1", 13), ("cover_screw_1:1", 14), ("usb_screw_1:1", 14),
  ("m3_heatset_insert:1", 15), ("m3_heatset_insert:5", 15), ("m3_heatset_insert:7", 15),
  ("Bumpers 10 mm - tower (4):1", 16), ("Bumpers 10 mm - foot (2):1", 16)]
