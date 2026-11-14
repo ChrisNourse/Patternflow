@@ -106,6 +106,46 @@
 #define PF_OVERLAY_ROTATION 0
 #endif
 
+// ── Encoders: Adafruit I2C Quad Rotary Encoder breakout (5752) ─────────
+// On the STEMMA QT connector (GPIO16 SDA / GPIO17 SCL). The onboard LIS3DH
+// accelerometer shares the bus at 0x19; the breakout's default is 0x49.
+#ifndef PF_ENCODER_BACKEND
+#define PF_ENCODER_BACKEND PF_ENC_SEESAW
+#endif
+#ifndef PF_SEESAW_I2C_SDA
+#define PF_SEESAW_I2C_SDA 16
+#endif
+#ifndef PF_SEESAW_I2C_SCL
+#define PF_SEESAW_I2C_SCL 17
+#endif
+#ifndef PF_SEESAW_ADDR
+#define PF_SEESAW_ADDR 0x49
+#endif
+
+#if PF_ENCODER_BACKEND == PF_ENC_SEESAW
+// No GPIO encoders. The push-switches are "virtual pins" the seesaw backend
+// resolves from its I2C cache (pf_encoders_seesaw.h), so core_encoders.h's
+// Button machinery (debounce, click, long press) is reused unchanged.
+#define PF_SEESAW_VPIN_BASE 100
+#define ENC1_A  -1
+#define ENC1_B  -1
+#define ENC1_SW (PF_SEESAW_VPIN_BASE + 0)
+#define ENC2_A  -1
+#define ENC2_B  -1
+#define ENC2_SW (PF_SEESAW_VPIN_BASE + 1)
+#define ENC3_A  -1
+#define ENC3_B  -1
+#define ENC3_SW (PF_SEESAW_VPIN_BASE + 2)
+#define ENC4_A  -1
+#define ENC4_B  -1
+#define ENC4_SW (PF_SEESAW_VPIN_BASE + 3)
+
+// The breakout's four NeoPixels, one per knob (pf_neorotary_leds.h).
+#ifndef PF_NEOROTARY_LEDS
+#define PF_NEOROTARY_LEDS 1
+#endif
+#endif
+
 // ── Onboard Up/Down buttons: previous / next pattern ───────────────────
 #ifndef BOARD_BTN_UP_PIN
 #define BOARD_BTN_UP_PIN 6
