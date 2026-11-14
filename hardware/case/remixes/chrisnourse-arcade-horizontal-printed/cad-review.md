@@ -1,4 +1,4 @@
-# CAD review record — arcade horizontal enclosure (revision 2)
+# CAD review record — arcade horizontal enclosure (revision 3)
 
 Skill sections read (mechanical-cad 1.0.23): SKILL.md; engineering-guidance.md (all sections);
 fdm-design-for-print.md; solidcraft.md (application workflow, FDM checks). SolidCraft 0.41.0, live session.
@@ -27,6 +27,17 @@ exploded view that includes the boards, the panel and the fasteners.
 | Assembly built with the tower on the viewer's left while the README said right | documentation / geometry | Rebuilt with the tower on the right; assembly re-based (front faces −Y, +X right, Z up) |
 | Frame margin of 13 mm left no room for a USB-C plug at the MatrixPortal | fit | Cable slot enlarged and aligned with the assumed port so the plug enters from the tower |
 
+## Revision 2 defects found by the owner (fixed in revision 3)
+| Defect | Class | Resolution |
+|---|---|---|
+| Interior root transitions waived as an "accepted exception" | guidance not applied | Root radii added: frame floor (walls, ribs, foot block), frame boss roots, frame pocket corners, tower deck junction and post corners. The remaining sharp junctions are listed with their reason under Obligations |
+| Round outer corners (R6) over sharp inner corners | junction | Frame pocket corners R1.2, the largest that clears the module's square corner; outer corners R4.4 = 1.2 + wall, concentric; tower outer corners match |
+| Tower rear cover: a bare plate laid over a square-edged rear | styling, junction | Tower shell runs the full depth with all four corners rounded; the cover sits flush in a 3 mm recess on the rear posts, with rounded corners and chamfered edges |
+| Screws modelled as plain black cylinders | assembly inspection | ISO 4762 and ISO 10642 M3 screws from SolidCraft's standard-parts library (`parts.insert`), stainless appearance |
+| Heat-set inserts modelled as bare cylinders | assembly inspection | `hardware/m3_heatset_insert.sc`, ten linked placements |
+| USB-C cable left hanging out of a notch | function | Flanged panel-mount USB-C socket (owner's part) bolted inside the tower's rear cover; notch removed |
+| Renders with large empty margins | presentation | Blender (Cycles) renders framed to the model; assembly guide folded into the README |
+
 ## Process assumptions (unverified until a coupon is printed)
 PLA or PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 15–20 % infill. Heat-set inserts M3 × Ø5 × 5 mm in
 4.5 mm printed pilots, 6 mm deep.
@@ -42,6 +53,7 @@ PLA or PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 15–20 % infill. Heat-set 
 | 5752 PCB | 76.2 × 21.59 mm; encoder pitch 19.05 mm | Adafruit Eagle .brd |
 | Encoder | M7 × 0.75 bushing (5 mm), 6 mm D shaft, tip 20 mm from the shoulder (**assumed**) | Bourns PEC11R family |
 | OBSF-30 | Ø30 hole; snap-in; bezel ≈ Ø33; body + switch ≈ 40 mm below the deck (**assumed**) | retailer listings; no maker drawing found |
+| USB-C panel-mount socket | flange 37 mm long, M3 nuts 28 mm apart, 8.3 mm thick, lead leaves sideways; flange width ≈ 10 mm and nut depth **estimated** | vendor drawing supplied by the owner |
 
 ## Datums
 - Assembly: X to the viewer's right, Y depth (front rim at Y = 0, rear +Y), Z up (bumper plane at Z = 0).
@@ -78,18 +90,23 @@ splits the pocket region, so its profile could not be selected reliably from one
 | Repeats patterned | vents, encoder holes | timeline | pass | pattern + mirror; mount bosses and holes are one feature each over six profiles/points |
 | Edit behaviour | frame | check_parameters: `panel_t` 15, `mount_dx` 150, `standoff_h` 22, `joint_y_upper` 30, `foot_x` −130, `panel_w` 320, `cable_slot_h` 14 | pass | mount holes at ±150; joint pilots at y 30 / −55, z 12 / 22; foot pilots at −130; no errors; restored |
 | Edit behaviour | tower | check_parameters: `deck_h` 190, `joint_y_lower` −50, `enc_pitch` 20, `button_hole_d` 30.4, `deck_t` 7 | pass, one known weakness | no errors; restored. The tongue chamfer is picked by a literal point and does not follow `cable_slot_*` or `panel_center_h`; re-pick after moving them |
+| Edit behaviour after the radii were added (revision 3) | frame, tower | check_parameters. Tower: `enc_pitch` 20, `button_hole_d` 30.4, `joint_y_lower` −50, `deck_h` 190, `corner_r` 5; then `deck_t` 7, `post_s` 11. Frame: `joint_y_upper` 30, `mount_dx` 150, `window_h` 50 | pass, with a limit | no feature errors or warnings in any set; both restored clean. Not measured: whether each position-picked fillet (tower post radii, frame rib and foot-block radii, tongue chamfer) landed on the moved edge rather than a neighbour. Re-pick those after moving their features |
 | Panel mounts by its own sockets | frame + panel | geometry | pass (CAD) | six Ø3.6 clearance holes on the drawing's pattern; 6 mm land; M3 × 10 gives 4 mm in the socket |
 | Panel insertion path | frame | assembly | pass | panel enters from the open front, 0.5 mm per side; nothing in front of it |
 | Screw driver access | F1–F4 | installation path | pass (CAD) | panel screws: straight from the rear, Ø6.5 × 17 mm counterbores. Joint screws: Ø6.5 access holes in the outer wall, coaxial; the path at y 19 / 29 clears the encoder board (≤ 13.6 mm behind the front face) and passes 5.5 mm below the assumed button keep-out. Foot: from below. Tower cover: from the rear |
-| Service access | tower | review | pass (CAD) | rear opening 45.6 mm wide, full height; button, switch, encoder board, cable plugs and joint screws all inside it |
+| Service access | tower | review | pass (CAD) | rear opening 43.6 mm wide between the posts, full height; button, switch, encoder board, cable plugs and joint screws all inside it |
 | Button release | tower | review | pass (CAD) / open (physical) | no sleeve; 5 mm annulus under the land open to the cavity |
 | Cable crossing | frame ↔ tower | assembly | pass | tongue 23.6 × 15.6 mm in a 24 × 16 mm slot (0.2 per side); hole 19.6 × 11.6 mm; aligned with the assumed USB-C port |
 | Joint shear | frame ↔ tower | design | pass | tongue keys the slot; four screws clamp |
 | Deck flush with frame top | tower, frame, foot | bbox | pass | tower 182.1 = foot 15 + frame 167.1; both stand on 0.6 mm bumper recesses |
 | Overhangs in print orientation | each STL | mesh inventory (> 45° down, off the bed) | pass | no supports. Frame: 24 mm slot bridge, six counterbore bridge layers, horizontal Ø4.5 pilots. Tower: horizontal holes Ø3.4–7.5, 11.6 mm cable-hole bridge, chamfered tongue |
-| Interior root transitions | bosses, ribs, posts | review | open (accepted exception) | sharp roots; loads are low except the deck, whose junctions are continuous layers |
+| Upright-to-base junctions | frame: walls, ribs, foot block, bosses | fillet features, no errors | pass | one R1.0 floor radius runs round the pocket, both joint ribs and the foot block (ribs and block are joined before it); six boss roots R1.0; pocket corners R1.2; rib and block corners R1.2. The first attempt was refused: the ribs were joined after the floor radius, and the foot block stood 1.6 mm from a corner boss where two R1.0 roots need 2.0. The block was moved 12 mm (`foot_x` −128) |
+| Upright-to-base junctions | tower: deck, walls, posts | fillet features, no errors | pass | R2.0 on the ten vertical post and wall corners and a continuous R2.0 deck-to-wall radius, both placed directly after the cavity cut |
+| Junctions left sharp, with reason | frame, tower | review | accepted | frame pocket floor radius limited to 1.0 by the R1.2 corners, themselves limited by the module's square corners; cover seat corners in the tower left sharp so the cover's own R1.5 corners and 0.4 mm lead-in seat on flat faces; tongue root sharp (it sits inside the frame slot) |
+| Rear cover fit | tower + cover | assembly | pass | cover 59.2 × 175.9 × 3 in a 59.6-wide, 3 mm deep recess: 0.2 mm per side and under the deck, outer face flush |
+| USB-C inlet | cover + socket | assembly | pass (CAD) / open (physical) | two M3 countersunk holes 28 mm apart and a 14 × 8 mm opening; socket body (37 × 10 × 8.3) sits between the rear posts (43.6 mm apart), lead upward. Flange width and nut depth estimated from the vendor drawing |
 | Build envelope | frame | bbox | pass | 327 × 167 × 37 on a 420 × 420 bed |
-| Assembly interference | assembly | inspect.clearance, 0.3 mm | pass | no printed part overlaps another printed part. Remaining overlaps are modelling artefacts of the simplified hardware: screw shanks in solid inserts and sockets, nuts on solid bushings, round shafts in D bores, and 0.4 mm marker discs for the panel sockets against the boss tops |
+| Assembly interference | assembly | inspect.clearance, 0.3 mm | pass | no printed part overlaps another printed part. Intended interference: ten Ø5 inserts in Ø4.5 pilots. Modelling artefacts of the simplified hardware: screw shanks in the solid panel and USB-socket bodies, round shafts in the knobs' D bores, 0.4 mm marker discs for the panel sockets. The cover countersinks were opened from Ø6.6 to Ø7.0 after the library screw heads showed 1.5 mm³ of overlap |
 | Export validity | stl/ | trimesh | pass | 6 STLs watertight, one body each |
 | Physical fit / strength | all | coupon + build | open (owner) | not printed or built |
 
