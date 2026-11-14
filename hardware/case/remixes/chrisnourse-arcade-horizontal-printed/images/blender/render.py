@@ -149,8 +149,8 @@ def hide(names, h=True):
 TX = 120
 RULES = [("led_panel", (0, -150, 0)), ("display_demo_pattern", (0, -150, 0)), ("matrixportal", (0, -70, 0)), ("panel_screw", (0, 60, 0)),
  ("control_tower", (TX, 0, 0)), ("tower_rear_cover", (TX, 150, 0)), ("cover_screw", (TX, 195, 0)), ("usb_screw", (TX, 195, 0)), ("usb_c_panel_mount", (TX, 118, 0)),
- ("quad_encoder", (TX, 105, 0)), ("glow_ring", (TX, -28, 0)), ("encoder_nut_washer", (TX, -52, 0)), ("sanwa", (TX, 0, 75)), ("joint_screw", (TX + 95, 0, 0)),
- ("Bumpers 10 mm - tower", (TX, 0, -35)), ("left_foot", (-40, 0, -110)), ("foot_screw", (-40, 0, -165)), ("Bumpers 10 mm - foot", (-40, 0, -145)), ("knob", (TX, -88, 0))]
+ ("quad_encoder", (TX, 105, 0)), ("encoder_nut_washer", (TX, -32, 0)), ("sanwa", (TX, 0, 75)), ("joint_screw", (0, 70, 0)),
+ ("Bumpers 10 mm - tower", (TX, 0, -35)), ("left_foot", (-40, 0, -110)), ("foot_screw", (-40, 0, -165)), ("Bumpers 10 mm - foot", (-40, 0, -145)), ("knob", (TX, -70, 0))]
 REAR_FOOT = {"left_foot": (0, 0, -45), "foot_screw": (0, 0, -85), "Bumpers 10 mm - foot": (0, 0, -72)}
 def ex_moves(rear):
     out = {}
@@ -159,7 +159,7 @@ def ex_moves(rear):
         m = re.match(r"m3_heatset_insert:(\d+)", n)
         if m:
             i = int(m.group(1))
-            mv = (45, 0, 0) if i <= 4 else (((0, 0, -20) if rear else (-20, 0, -50)) if i <= 6 else (TX, 35, 0))
+            mv = (TX, 55, 0) if i <= 2 else (((0, 0, -20) if rear else (-20, 0, -50)) if i <= 4 else (TX, 35, 0))
         else:
             for pre, v in RULES:
                 if n.startswith(pre):
@@ -168,9 +168,9 @@ def ex_moves(rear):
         out[n] = mv
     return out
 CALL = [("display_frame:1", 1), ("led_panel:1", 2), ("matrixportal_s3:1", 3), ("control_tower:1", 4), ("tower_rear_cover:1", 5),
- ("left_foot:1", 6), ("knob:1", 7), ("quad_encoder_5752:1", 8), ("sanwa_obsf30:1", 9), ("encoder_nut_washer_m7:1", 10), ("usb_c_panel_mount:1", 11), ("glow_ring:1", 17),
- ("panel_screw_1:1", 12), ("joint_screw_1:1", 13), ("foot_screw_1:1", 13), ("cover_screw_1:1", 14), ("usb_screw_1:1", 14),
- ("m3_heatset_insert:1", 15), ("m3_heatset_insert:5", 15), ("m3_heatset_insert:7", 15),
+ ("left_foot:1", 6), ("knob:1", 7), ("quad_encoder_5752:1", 8), ("sanwa_obsf30:1", 9), ("encoder_nut_washer_m7:1", 10), ("usb_c_panel_mount:1", 11),
+ ("panel_screw_1:1", 12), ("joint_screw_1:1", 17), ("foot_screw_1:1", 13), ("cover_screw_1:1", 14), ("usb_screw_1:1", 14),
+ ("m3_heatset_insert:1", 15), ("m3_heatset_insert:3", 15), ("m3_heatset_insert:5", 15),
  ("Bumpers 10 mm - tower (4):1", 16), ("Bumpers 10 mm - foot (2):1", 16)]
 COVER = [n for n in occ if n.startswith(("tower_rear_cover", "cover_screw", "usb_screw", "usb_c_panel_mount"))]
 key = area("key", (-0.9, -1.5, 1.4), 1.6, 75); fill = area("fill", (1.5, -0.6, 0.7), 1.8, 22); rim = area("rim", (0.5, 1.6, 1.2), 1.6, 45)

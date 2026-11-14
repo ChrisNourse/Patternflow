@@ -13,13 +13,13 @@ Verified: not yet built — CAD only (SolidCraft 0.41.0).
 
 <p align="center">
   <b>A horizontal Patternflow you can slam.</b><br>
-  One-piece frame · four knobs in glow rings · a Sanwa arcade button that rerolls everything.
+  One-piece frame · four knobs · a Sanwa arcade button that rerolls everything.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-CAD%20only%2C%20not%20yet%20built-orange" alt="Status: CAD only, not yet built">
   <img src="https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue" alt="License: CC BY-SA 4.0">
-  <img src="https://img.shields.io/badge/printed%20parts-6-informational" alt="6 printed parts">
+  <img src="https://img.shields.io/badge/printed%20parts-5-informational" alt="5 printed parts">
   <img src="https://img.shields.io/badge/supports-none-success" alt="No supports">
   <img src="https://img.shields.io/badge/board-MatrixPortal%20S3-8A2BE2" alt="Board: MatrixPortal S3">
   <img src="https://img.shields.io/badge/CAD-SolidCraft%200.41-lightgrey" alt="CAD: SolidCraft 0.41">
@@ -36,13 +36,13 @@ Verified: not yet built — CAD only (SolidCraft 0.41.0).
 </p>
 
 > [!WARNING]
-> **Nothing here has been printed or built yet**, and the firmware has not run on a board. Check [the measurements below](#-before-you-print-the-big-parts) before committing filament to the big parts.
+> **The enclosure has not been printed or built yet.** The firmware has been flashed and run on a MatrixPortal S3 with the encoder breakout and the button. Check [the measurements below](#-before-you-print-the-big-parts) before committing filament to the big parts.
 
 ## ✨ At a glance
 
 | 🧩 Printed parts | 🔩 Screws | 🟡 Heat-set inserts | 🏗️ Supports | 🔧 To reach the tower's insides | 🖥️ To pull the panel |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **6** (12 pieces) | **18**, all M3 stainless | **10** | **none** | **4 screws** | **6 screws** |
+| **5** (8 pieces) | **16**, all M3 stainless | **8** | **none** | **4 screws** | **6 screws** |
 
 <table>
   <tr>
@@ -55,6 +55,7 @@ Verified: not yet built — CAD only (SolidCraft 0.41.0).
         <li><b>Button on top.</b> A slam goes straight down the tower walls into the desk instead of tipping the unit backwards.</li>
         <li><b>Panel bolted by its own sockets.</b> It drops in from the front; six screws go in from the back. No clips, no separate back cover.</li>
         <li><b>Everything in the tower comes out the back.</b> One flush cover, four screws.</li>
+        <li><b>No fasteners on the front or sides.</b> The tower joins the frame with two screws driven from the back.</li>
         <li><b>Real power inlet.</b> A panel-mount USB-C socket on the tower's rear cover.</li>
         <li><b>RESET and BOOT without tools.</b> An open window sits behind the MatrixPortal.</li>
       </ul>
@@ -63,7 +64,7 @@ Verified: not yet built — CAD only (SolidCraft 0.41.0).
 </table>
 
 > [!NOTE]
-> The pattern on the display and the brightness of the glow rings are illustrative, and the boards, panel and button are simplified models.
+> The pattern on the display is illustrative, and the boards, panel and button are simplified models.
 
 ## 📦 What's in the box
 
@@ -85,7 +86,6 @@ The numbers match the callouts above.
 | 5 | [`tower_rear_cover`](stl/tower_rear_cover.stl) | 1 | 59 × 176 × 3 | 31 cm³ |
 | 6 | [`left_foot`](stl/left_foot.stl) | 1 | 30 × 110 × 15 | 48 cm³ |
 | 7 | [`knob`](stl/knob.stl) | 4 | Ø16 × 16 | 2.6 cm³ |
-| 17 | [`glow_ring`](stl/glow_ring.stl) | 4 | Ø18.2 × 3.5 | 0.4 cm³ |
 
 ### Electronics
 
@@ -106,22 +106,23 @@ The numbers match the callouts above.
 |:---:|---|:---:|---|
 | 10 | Encoder nut and washer | 4 | supplied with the encoders |
 | 12 | M3 × 10 socket head, stainless | 6 | panel |
-| 13 | M3 × 8 socket head, stainless | 6 | tower joint (4), foot (2) |
+| 13 | M3 × 8 socket head, stainless | 2 | foot |
 | 14 | M3 × 8 countersunk, stainless | 6 | tower rear cover (4), USB-C socket (2) |
-| 15 | M3 × 5 × 5 mm heat-set insert | 10 | frame joint (4), foot (2), tower rear posts (4) |
+| 15 | M3 × 5 × 5 mm heat-set insert | 8 | tower joint bosses (2), foot (2), tower rear posts (4) |
+| 17 | M3 × 10 countersunk, stainless | 2 | tower joint, driven from the rear |
 | 16 | Self-adhesive bumper, Ø10 mm | 6 | tower (4), foot (2) |
 
-**Tools:** 2.5 mm hex driver with a 75 mm or longer shaft · 2 mm hex key · soldering iron · nut driver for the encoder nuts.
+**Tools:** 2.5 mm hex driver · 2 mm hex driver with a 50 mm or longer shaft · soldering iron · nut driver for the encoder nuts.
 
 ## 🔌 Wiring and firmware
 
-Firmware for this hardware is on branch `matrixportal-s3-v2`. Build it with `pio run -e matrixportal_s3`. Details: [`firmware/patternflow/src/boards/README.md`](../../../../firmware/patternflow/src/boards/README.md).
+Firmware for this hardware is on branch `matrixportal-s3-v2`. Build it with `pio run -e matrixportal_s3`. Patterns other than Origin are loadable modules: build them for this panel with `PF_MODULE_PANEL=64x32 python firmware/toolchain/build_module.py --all` (after `port_preset.py --all`) and write them with `pio run -e matrixportal_s3 -t uploadfs`. Details: [`firmware/patternflow/src/boards/README.md`](../../../../firmware/patternflow/src/boards/README.md).
 
 | Signal | From | To |
 |---|---|---|
-| 🔴 Randomizer | OBSF-30 switch **NO** | MatrixPortal **A0** (GPIO12) |
+| 🔴 Randomizer | OBSF-30 switch **NO** | MatrixPortal **A2** (GPIO9), on the 8-pin header |
 | | OBSF-30 switch **COM** | MatrixPortal **GND** |
-| 🎛️ Knobs and the glow-ring LEDs | 5752 STEMMA QT | MatrixPortal STEMMA QT (I2C, 0x49) |
+| 🎛️ Knobs | 5752 STEMMA QT | MatrixPortal STEMMA QT (I2C, 0x49) |
 | ⚡ Power | panel-mount USB-C socket | MatrixPortal USB-C |
 | 🖥️ Display | MatrixPortal | panel HUB75 input and power leads |
 
@@ -144,20 +145,19 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 | `tower_rear_cover` | outer face | flat plate |
 | `left_foot` | desk face | 0.2 mm bridge layers in the two counterbores |
 | `knob` | top face | any filament |
-| `glow_ring` | web (rear) face | **clear or natural** PETG or PLA, 100 % infill; four pieces |
 
 ## 🔧 Build
 
-1. **Inserts.** Frame: four into the tower-side outer face, two into the bottom wall at the left end. Tower: four into the rear faces of the rear corner posts.
+1. **Inserts.** Frame: two into the bottom wall at the left end. Tower: four into the rear faces of the rear corner posts, and two into the joint bosses on the frame-side wall (reach in through the open rear).
 2. **USB-C socket.** Hold it against the inside of the tower's rear cover, lead pointing up. Two M3 × 8 countersunk from the outside.
-3. **Glow rings and encoder board.** Drop the four clear rings into their seats from the front of the tower. Pass the board in through the open rear and push the four bushings through the rings. Fit a washer and nut into each ring's cup and tighten. Plug in the QT cable.
+3. **Encoder board.** Pass it in through the open rear of the tower, push the four bushings through the front wall, then fit washers and nuts from the front. Plug in the QT cable.
 4. **Button.** Feed the two leads down through the deck hole, connect them to the switch, and snap the OBSF-30 in.
 5. **Knobs.** Push them onto the shafts.
 6. **Foot.** Two M3 × 8 from below, under the left end of the frame.
-7. **Tower to frame.** Key the tower's tongue into the slot in the frame's right-hand wall. Put each M3 × 8 on the tip of the hex driver and pass it through an access hole in the tower's outer wall into the frame insert. Four screws.
+7. **Tower to frame.** Slide the tower sideways onto the frame: the frame's two tabs pass through the slots in the tower wall and the tower's tongue keys into the frame's cable slot. Through the open rear of the tower, drive two M3 × 10 countersunk screws through the tabs into the tower's inserts. They pull the seam shut as they tighten.
 8. **Cables.** Feed them from the tower through the tongue into the frame in this order: QT cable, button leads, USB-C plug. The opening is 19.6 × 11.6 mm.
 9. **Panel.** Plug the MatrixPortal onto the panel and connect the panel's power leads. Lower the panel into the frame from the front. Drive six M3 × 10 from the rear until snug; the first turn breaks the printed bridge in each counterbore.
-10. **Connect.** Through the service window: QT cable, button leads to A0 and GND. Push the USB-C plug into the MatrixPortal from the tower side.
+10. **Connect.** Through the service window: QT cable, button leads to A2 and GND. Push the USB-C plug into the MatrixPortal from the tower side.
 11. **Close.** Tower rear cover on with four M3 × 8 countersunk. Stick on the six bumpers.
 
 <details>
@@ -168,11 +168,11 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 | Joint | Qty | Fastener | Threads into | Driven from | Tool |
 |---|:---:|---|---|---|---|
 | Panel to frame | 6 | M3 × 10 socket head | the panel's own M3 sockets | rear of the frame, in 17 mm deep counterbores | 2.5 mm hex |
-| Tower to frame | 4 | M3 × 8 socket head | inserts in the frame's tower-side wall | outside the tower, through four Ø6.5 mm access holes | 2.5 mm hex, shaft ≥ 75 mm |
+| Tower to frame | 2 | M3 × 10 countersunk | inserts in the tower's joint bosses, through the frame's tabs | the rear, through the tower's service opening | 2 mm hex, shaft ≥ 50 mm |
 | Foot to frame | 2 | M3 × 8 socket head | inserts in the frame's bottom wall | below | 2.5 mm hex |
 | Tower rear cover | 4 | M3 × 8 countersunk | inserts in the tower's rear posts | rear | 2 mm hex |
 | USB-C socket to cover | 2 | M3 × 8 countersunk | the socket's own M3 nuts | outside of the cover | 2 mm hex |
-| Encoder board and glow rings | 4 | encoder nuts and washers | the encoder bushings; each nut clamps a ring's web against the encoder, and the ring's rim and the encoder body trap the wall between them | front | nut driver |
+| Encoder board | 4 | encoder nuts and washers | the encoder bushings | front | nut driver |
 | Button | — | snap-in | the 3 mm deck land | top | — |
 | Knobs | 4 | push fit | the D shafts | front | — |
 
@@ -188,12 +188,11 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 |---|---|:---:|
 | Press RESET or BOOT, re-seat a cable | reach through the service window | **0** |
 | Swap a knob | pull it off | **0** |
-| Swap a glow ring | knob off, nut and washer off, ring out the front | 1 nut |
 | Swap the button or its microswitch | tower cover off, pull the two leads, press the two latches under the deck, push the button up | **4** |
 | Swap the encoder board | tower cover and knobs off, unplug the QT cable, undo the four nuts, lift it out the back | **4** + 4 nuts |
 | Swap the USB-C socket | tower cover off, two screws, unplug it from the MatrixPortal | **6** |
 | Swap the MatrixPortal or the panel | tower cover off and pull the USB-C plug back; unplug QT and button leads through the window; six panel screws; lift the panel out the front | **10** |
-| Take the tower off | tower cover off, pull the cables back through the slot, four joint screws through the access holes | **8** |
+| Take the tower off | tower cover off, pull the cables back through the slot, two joint screws from the rear | **6** |
 
 > [!TIP]
 > To release the button, turn it so its two latches face left and right, then press them with a flat screwdriver from the rear opening. The tower cover comes away with the USB-C socket on its lead, so leave that cable some slack.
@@ -210,8 +209,7 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 | Depth of the panel's M3 sockets | at least 4 mm | use M3 × 8 if shallower |
 | Your USB-C socket | 28 mm hole spacing, M3 nuts, flange within 37 × 11 mm, 8.3 mm thick | `tower_rear_cover` · `usb_pitch`, `usb_slot_w`, `usb_slot_h` |
 | OBSF-30 snap thickness | 3 mm land | `control_tower` · `button_land_t` |
-| Encoder bushing length | 5 mm of thread: the ring's 2 mm web plus washer and nut use 4.7 mm | `glow_ring` · `web_t` |
-| Encoder body across corners | more than 15.4 mm, so it bears on the wall around the ring hole | `control_tower` · `ring_hole_d`; `glow_ring` · `tube_d` |
+| Encoder bushing and nut on a 2.5 mm wall | PEC11-style, M7 | `control_tower` · `enc_wall_t`, `enc_hole_d` |
 | Encoders with an anti-rotation tab | none | file the tab off or drill a relief |
 
 ## 🧠 Design notes
@@ -231,20 +229,6 @@ A button on the front face is pushed horizontally about 10 cm above the desk, so
 </details>
 
 <details>
-<summary><b>Glow rings</b></summary>
-
-<br>
-
-The breakout's NeoPixels sit under the encoder bodies, so most of their light comes out sideways as underglow inside the tower. Each knob gets a clear printed ring that carries it to the front.
-
-- The ring drops into a countersunk seat from the front. Its rim stands 1 mm proud as an 18.2 mm bezel around the knob.
-- The encoder's washer and nut sit down in the ring's cup, on a 2 mm web. That is 0.5 mm less under the nut than the plain 2.5 mm wall was.
-- Pressing a knob pulls the ring's rim against the wall's front; pulling a knob pushes the encoder body against the wall's back. The ring is trapped either way.
-- The ring's tube and web face the lit cavity behind the wall. How bright the rim gets depends on your filament and has not been tested.
-
-</details>
-
-<details>
 <summary><b>Corners and radii</b></summary>
 
 <br>
@@ -257,6 +241,9 @@ The breakout's NeoPixels sit under the encoder bodies, so most of their light co
 | Frame mount boss roots | 1.0 mm | the foot block sits 12 mm inboard so both roots fit |
 | Tower deck junction and post corners | 2.0 mm | |
 | Tower rear cover | 1.5 mm corners, 0.8 mm chamfer | flush in a 3 mm recess with 0.2 mm clearance |
+| Frame joint tabs | 3 mm end corners, 2 mm roots at the wall, 1.5 mm root on the front face | no sharp turn for the printer at the ends; no sharp corner where the tab leaves the wall |
+| Tower tab slots | 0.8 mm rear corners, 2–2.4 mm relief on the outer face | clears the tab's root radii and leads the tab in |
+| Tower joint bosses | 2 mm corners and front root, 45° root above, 45° underside | the underside is self-supporting in the deck-down print |
 
 </details>
 
@@ -265,7 +252,9 @@ The breakout's NeoPixels sit under the encoder bodies, so most of their light co
 
 <br>
 
-The USB-C socket bolts to the inside of the tower's rear cover and shows through a 14 × 8 mm opening. Its lead runs up the tower and through the cable slot into the MatrixPortal. The same slot carries the QT cable and the button leads the other way. A tongue on the tower keys into that slot and takes the shear, so the four joint screws only clamp.
+The USB-C socket bolts to the inside of the tower's rear cover and shows through a 14 × 8 mm opening. Its lead runs up the tower and through the cable slot into the MatrixPortal. The same slot carries the QT cable and the button leads the other way. A tongue on the tower keys into that slot and takes the shear.
+
+Two tabs on the back edge of the frame pass through slots in the tower wall and are screwed from the rear into bosses inside the tower. The tab holes sit 0.3 mm off the insert axes, so the countersunk screws draw the seam shut. Nothing shows on the tower's outer side.
 
 </details>
 
@@ -285,8 +274,7 @@ Sources are native SolidCraft files in [`source/`](source), one per part, linked
 | Service window | `display_frame` · `window_x0`, `window_x1`, `window_h` | — |
 | Corner radius | `display_frame` and `control_tower` · `corner_r` | both files |
 | Button hole and land | `control_tower` · `button_hole_d`, `button_land_t`, `button_cb_d` | `fit_coupon` |
-| Glow ring seat | `control_tower` · `ring_hole_d`, `ring_seat` | `glow_ring` · `tube_d`, `ring_seat`; `fit_coupon` · `enc_hole_d` |
-| Joint screws and cable slot | `display_frame` and `control_tower` · `joint_y_*`, `joint_z_*`, `cable_slot_*` | both files |
+| Tower joint and cable slot | `display_frame` and `control_tower` · `joint_y_*`, `tab_t`, `tab_h`, `tab_hole_x`, `cable_slot_*` | both files |
 | Rear cover fit | `tower_rear_cover` · `cover_fit`; `control_tower` · `cover_t`, `rim_t`, `post_s` | both files |
 | Frame lift | `left_foot` · `foot_h` | `control_tower` · `deck_h` = `foot_h` + frame height |
 
@@ -295,7 +283,7 @@ Sources are native SolidCraft files in [`source/`](source), one per part, linked
 > [!CAUTION]
 > Several fillets and chamfers are picked by position and do not follow their parameters: the tongue chamfer, the tower's post radii, and the frame's rib and foot-block radii. After moving those features, re-pick the edges.
 
-`fit_coupon` (in `source/` and `stl/`) is a tuning piece, not part of the build: it carries the button land, four ring holes at the encoder pitch and an insert pilot for checking fits on your printer before changing those parameters.
+`fit_coupon` (in `source/` and `stl/`) is a tuning piece, not part of the build: it carries the button land, the encoder wall and an insert pilot for checking fits on your printer before changing those parameters.
 
 The renders are made in Blender from a glTF export of the assembly. The scripts are in [`images/blender/`](images/blender). The engineering record is in [`cad-review.md`](cad-review.md).
 
@@ -304,10 +292,10 @@ The renders are made in Blender from a glTF export of the assembly. The scripts 
 | | |
 |---|---|
 | ❌ Printed or built | never; the remix rules need a build and a photo before this goes upstream |
-| ❌ Firmware on hardware | compiles, not flashed |
+| ✅ Firmware on hardware | flashed and run on a MatrixPortal S3: display, encoders, knob presses, randomizer button and 35 patterns loaded |
 | ⚠️ MatrixPortal position | the cable slot and service window are placed for an assumed position |
 | ⚠️ USB-C socket | modelled from a vendor drawing; flange width and nut depth are estimates |
-| ⚠️ Glow ring brightness | the rings collect the NeoPixels' underglow from inside the tower; how bright they get is untested |
+| ℹ️ Knob LEDs | switched off in firmware: they sit under the encoder bodies and showed only a faint underglow at full level |
 | ℹ️ No bezel | a 0.5 mm gap shows around the panel, and the LED face sits 1 mm below the rim |
 | ℹ️ Open service window | the MatrixPortal is exposed at the back; no hatch is designed |
 

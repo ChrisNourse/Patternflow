@@ -1,4 +1,4 @@
-# CAD review record — arcade horizontal enclosure (revision 3)
+# CAD review record — arcade horizontal enclosure (revision 4)
 
 Skill sections read (mechanical-cad 1.0.23): SKILL.md; engineering-guidance.md (all sections);
 fdm-design-for-print.md; solidcraft.md (application workflow, FDM checks). SolidCraft 0.41.0, live session.
@@ -38,6 +38,18 @@ exploded view that includes the boards, the panel and the fasteners.
 | USB-C cable left hanging out of a notch | function | Flanged panel-mount USB-C socket (owner's part) bolted inside the tower's rear cover; notch removed |
 | Renders with large empty margins | presentation | Blender (Cycles) renders framed to the model; assembly guide folded into the README |
 
+## Revision 4 (owner requests after flashing the board)
+| Request | Resolution |
+|---|---|
+| No access holes in the tower's outer side | joint moved to two rear-driven screws through tabs on the frame; the four side inserts and the access holes are gone |
+| Printability, stress risers and print-path corners on the new brackets | radii, reliefs and 45° faces listed under Obligations |
+| Knob LEDs and glow rings | removed after the hardware trial |
+| Button pin | A0 is not on the board's header; the firmware default is now A2 (GPIO9) |
+
+Firmware run on hardware (MatrixPortal S3, 5752 breakout, button): display, encoders, knob presses and randomizer confirmed by the owner; 35 pattern modules built for 64×32 and loaded from FATFS.
+
+Session note: one batch of modelling commands was sent while another project's document was the active tab. Every command was refused and the save was blocked by the folder allow-list; that document was not changed. Each script now opens its target file first.
+
 ## Process assumptions (unverified until a coupon is printed)
 PLA or PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 15–20 % infill. Heat-set inserts M3 × Ø5 × 5 mm in
 4.5 mm printed pilots, 6 mm deep.
@@ -70,12 +82,14 @@ PLA or PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 15–20 % infill. Heat-set 
 | frame · Panel pocket (Z = `rear_t`) | pocket boundary | pocket cut |
 | frame · Cavity layout (Z = `rear_t`) | 6 mount bosses, 2 joint ribs, foot block | three joins, all `standoff_h` |
 | frame · Panel mount screw positions (Z = 0) | 6 points on the socket pattern | counterbored hole feature |
-| frame · Tower joint interface (tower-side face) | 4 insert points, cable slot | pilots; slot cut |
+| frame · Cable slot (tower-side face) | cable slot | slot cut |
+| frame · Tower joint tabs (Z = 0, rear face) | two tab outlines, two screw points | join; countersunk holes |
 | tower · Interior (Z = `deck_t`) | one polygon: cavity with the four corner posts left standing | one cut |
 | tower · Button mount (Z = 0) | hole and latch counterbore, concentric | two cuts with start offsets |
 | tower · Encoder bank layout (front face) | first hole | cut → pattern ×4 |
 | tower · Frame joint interface (frame-side face) | tongue, cable hole | join; cut |
-| tower · Frame joint screw positions (outer face) | 4 points | one counterbored hole: clearance in the frame-side wall, access in the outer wall |
+| tower · Frame joint interface (frame-side face), extended | two tab slots | slot cut |
+| tower · Joint bosses (seat plane, Y = frame depth − tab thickness) | two boss profiles, two insert points | join; pilots |
 
 **Exception recorded:** the frame's pocket and its cavity layout are on the same plane but in two sketches.
 The ribs and foot block must overlap the pocket boundary by 0.5 mm to fuse with the wall, and that overlap
@@ -92,13 +106,15 @@ splits the pocket region, so its profile could not be selected reliably from one
 | Edit behaviour | tower | check_parameters: `deck_h` 190, `joint_y_lower` −50, `enc_pitch` 20, `button_hole_d` 30.4, `deck_t` 7 | pass, one known weakness | no errors; restored. The tongue chamfer is picked by a literal point and does not follow `cable_slot_*` or `panel_center_h`; re-pick after moving them |
 | Edit behaviour after the radii were added (revision 3) | frame, tower | check_parameters. Tower: `enc_pitch` 20, `button_hole_d` 30.4, `joint_y_lower` −50, `deck_h` 190, `corner_r` 5; then `deck_t` 7, `post_s` 11. Frame: `joint_y_upper` 30, `mount_dx` 150, `window_h` 50 | pass, with a limit | no feature errors or warnings in any set; both restored clean. Not measured: whether each position-picked fillet (tower post radii, frame rib and foot-block radii, tongue chamfer) landed on the moved edge rather than a neighbour. Re-pick those after moving their features |
 | Panel mounts by its own sockets | frame + panel | geometry | pass (CAD) | six Ø3.6 clearance holes on the drawing's pattern; 6 mm land; M3 × 10 gives 4 mm in the socket |
-| Glow rings (owner request: printed ring light pipes) | tower + `glow_ring` ×4 | assembly, clearance, mesh | pass (CAD) / open (physical) | clear revolved ring, inserted from the front into a Ø15.4 hole with a 0.9 mm 45° seat; rim Ø18.2, 1 mm proud; cup Ø12.6 for washer and nut on a 2.0 mm web (web + washer + nut = 4.7 mm of an assumed 5 mm bushing). Retention: knob press pulls the rim onto the wall front; knob pull puts the encoder body (assumed wider than 15.4 mm across corners) on the wall back. Seats are one hole feature over four expression-placed points, inserted before the finishing features. No overlap with the tower, bushings, nuts or knobs; ring STL watertight, no overhang with the web face on the bed. 1.85 mm of wall is left between seats at the face. Brightness not tested: the LEDs are under the encoder bodies and reach the ring only as underglow |
+| Glow rings | tower | hardware trial | withdrawn | built in CAD, then removed at the owner's decision after the firmware was run on the real breakout: with the LEDs forced to full level only a faint underglow showed, because they sit under the encoder bodies. The tower has plain Ø7.5 bushing holes again and the LED feature is off in firmware |
+| Joint bracket printability (owner review) | frame tabs, tower bosses and slots | mesh inventory, feature health | pass | tabs lie on the bed with the frame's rear wall (5 mm tall, no overhang); bosses have a 45° underside in the tower's deck-down orientation and a 45° root above; slot ceilings are 5.3 mm bridges. Tower and frame STLs watertight |
+| Joint bracket stress risers and print-path corners (owner review) | same | fillet features | pass, one exception | tabs: R3 end corners, R2 roots at the wall, R1.5 root on the front face, 0.6 mm bed-edge chamfer. Slots: R0.8 rear corners, 2.4 mm relief on three outer edges and 2 mm on the front edge (added after the clearance check found 15 mm³ of overlap with the tab's front root). Bosses: R2 on the free corner and the front root. Exception: a blend on the boss's upper root was refused twice, so that root is a 45° step drawn in the boss profile instead of a radius. A 0.8 mm chamfer on the tabs' front edges was refused by the kernel check and is omitted: those edges meet the slot's square front corners |
 | Panel insertion path | frame | assembly | pass | panel enters from the open front, 0.5 mm per side; nothing in front of it |
-| Screw driver access | F1–F4 | installation path | pass (CAD) | panel screws: straight from the rear, Ø6.5 × 17 mm counterbores. Joint screws: Ø6.5 access holes in the outer wall, coaxial; the path at y 19 / 29 clears the encoder board (≤ 13.6 mm behind the front face) and passes 5.5 mm below the assumed button keep-out. Foot: from below. Tower cover: from the rear |
+| Screw driver access | all joints | installation path | pass (CAD) | panel screws: straight from the rear, Ø6.5 × 17 mm counterbores. Tower joint: two M3 × 10 countersunk at the frame's rear face, 43 mm inside the tower's rear opening, on an axis 3.8 mm clear of the rear post; nothing between the opening and the screw heads once the cover (which carries the USB-C socket) is off. Foot: from below. Tower cover: from the rear |
 | Service access | tower | review | pass (CAD) | rear opening 43.6 mm wide between the posts, full height; button, switch, encoder board, cable plugs and joint screws all inside it |
 | Button release | tower | review | pass (CAD) / open (physical) | no sleeve; 5 mm annulus under the land open to the cavity |
 | Cable crossing | frame ↔ tower | assembly | pass | tongue 23.6 × 15.6 mm in a 24 × 16 mm slot (0.2 per side); hole 19.6 × 11.6 mm; aligned with the assumed USB-C port |
-| Joint shear | frame ↔ tower | design | pass | tongue keys the slot; four screws clamp |
+| Tower joint (owner request: no holes in the tower's outer side) | frame tabs, tower slots and bosses | assembly, clearance, mesh | pass (CAD) / open (physical) | two 24 × 14 × 5 mm tabs on the frame's rear face pass through slots in the tower's frame-side wall and bear on bosses inside; M3 × 10 countersunk from the rear into inserts in the bosses. The tab countersinks are 0.3 mm nearer the frame than the inserts (drawbore) so the screws close the seam. The tongue in the cable slot still keys shear at mid-depth. Assembly direction is sideways for tabs and tongue alike. The front of the seam has no fastener: opening it bends the tabs across a 3.2 mm span; not tested |
 | Deck flush with frame top | tower, frame, foot | bbox | pass | tower 182.1 = foot 15 + frame 167.1; both stand on 0.6 mm bumper recesses |
 | Overhangs in print orientation | each STL | mesh inventory (> 45° down, off the bed) | pass | no supports. Frame: 24 mm slot bridge, six counterbore bridge layers, horizontal Ø4.5 pilots. Tower: horizontal holes Ø3.4–7.5, 11.6 mm cable-hole bridge, chamfered tongue |
 | Upright-to-base junctions | frame: walls, ribs, foot block, bosses | fillet features, no errors | pass | one R1.0 floor radius runs round the pocket, both joint ribs and the foot block (ribs and block are joined before it); six boss roots R1.0; pocket corners R1.2; rib and block corners R1.2. The first attempt was refused: the ribs were joined after the floor radius, and the foot block stood 1.6 mm from a corner boss where two R1.0 roots need 2.0. The block was moved 12 mm (`foot_x` −128) |
