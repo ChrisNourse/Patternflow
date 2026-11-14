@@ -92,11 +92,12 @@ The numbers match the callouts above.
 | # | Part | Qty | Notes |
 |:---:|---|:---:|---|
 | 2 | 64×32 P5 HUB75 panel, 319.7 × 159.7 × 13 mm | 1 | needs six M3 sockets on the back: x = 0, ±152 and y = ±70 from centre |
-| 3 | Adafruit MatrixPortal S3 ([5778](https://www.adafruit.com/product/5778)) | 1 | plugs onto the panel's HUB75 input |
+| 3 | Adafruit MatrixPortal S3 ([5778](https://www.adafruit.com/product/5778)) | 1 | stuck across the panel's centre bar with the hook-and-loop pad; HUB75 ribbon to the panel's input |
 | 8 | Adafruit I2C Quad Rotary Encoder breakout ([5752](https://www.adafruit.com/product/5752)) + 4 PEC11-pinout encoders | 1 | 6 mm D shafts, M7 bushings |
 | 9 | Sanwa OBSF-30 | 1 | snap-in, 30 mm hole |
 | 11 | Flanged panel-mount USB-C extension | 1 | 37 mm flange, M3 nuts 28 mm apart, 8.3 mm thick, USB-C plug on a lead of 250 mm or more |
-| — | STEMMA QT cable, 200–300 mm | 1 | encoder board → MatrixPortal |
+| — | STEMMA QT cable, 300 mm | 1 | encoder board → MatrixPortal at the panel centre |
+| — | HUB75 ribbon (16-pin IDC) | 1 | MatrixPortal → panel input; usually supplied with the panel |
 | — | Two-wire button lead | 1 | quick-disconnects at the switch; an inline 2-pin connector lets the tower unplug |
 | — | USB-C cable and 5 V supply | 1 | sized for your panel's brightness |
 
@@ -111,6 +112,7 @@ The numbers match the callouts above.
 | 15 | M3 × 5 × 5 mm heat-set insert | 8 | tower joint bosses (2), foot (2), tower rear posts (4) |
 | 17 | M3 × 10 countersunk, stainless | 2 | tower joint, driven from the rear |
 | 16 | Self-adhesive bumper, Ø10 mm | 6 | tower (4), foot (2) |
+| 18 | Hook-and-loop (velcro) pad, about 35 × 30 mm | 1 | MatrixPortal to the panel's centre bar |
 
 **Tools:** 2.5 mm hex driver · 2 mm hex driver with a 50 mm or longer shaft · soldering iron · nut driver for the encoder nuts.
 
@@ -124,7 +126,7 @@ Firmware for this hardware is on branch `matrixportal-s3-v2`. Build it with `pio
 | | OBSF-30 switch **COM** | MatrixPortal **GND** |
 | 🎛️ Knobs | 5752 STEMMA QT | MatrixPortal STEMMA QT (I2C, 0x49) |
 | ⚡ Power | panel-mount USB-C socket | MatrixPortal USB-C |
-| 🖥️ Display | MatrixPortal | panel HUB75 input and power leads |
+| 🖥️ Display | MatrixPortal | panel HUB75 input (ribbon) and power leads |
 
 | Button | Does |
 |---|---|
@@ -154,10 +156,10 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 4. **Button.** Feed the two leads down through the deck hole, connect them to the switch, and snap the OBSF-30 in.
 5. **Knobs.** Push them onto the shafts.
 6. **Foot.** Two M3 × 8 from below, under the left end of the frame.
-7. **Tower to frame.** Slide the tower sideways onto the frame: the frame's two tabs pass through the slots in the tower wall and the tower's tongue keys into the frame's cable slot. Through the open rear of the tower, drive two M3 × 10 countersunk screws through the tabs into the tower's inserts. They pull the seam shut as they tighten.
+7. **Tower to frame.** Slide the tower sideways onto the frame: the frame's two tabs pass through the slots in the tower wall and the tower's tongue keys into the frame's cable slot. Drive two M3 × 10 countersunk screws through the tabs into the tower's inserts, from the open rear of the tower or later through the two holes in its rear cover. They pull the seam shut as they tighten.
 8. **Cables.** Feed them from the tower through the tongue into the frame in this order: QT cable, button leads, USB-C plug. The opening is 19.6 × 11.6 mm.
-9. **Panel.** Plug the MatrixPortal onto the panel and connect the panel's power leads. Lower the panel into the frame from the front. Drive six M3 × 10 from the rear until snug; the first turn breaks the printed bridge in each counterbore.
-10. **Connect.** Through the service window: QT cable, button leads to A2 and GND. Push the USB-C plug into the MatrixPortal from the tower side.
+9. **Panel.** Stick the MatrixPortal across the panel's centre bar with the hook-and-loop pad, plug the HUB75 ribbon into the panel's input and connect the panel's power leads. Lower the panel into the frame from the front. Drive six M3 × 10 from the rear until snug; the first turn breaks the printed bridge in each counterbore.
+10. **Connect.** Through the service window at the centre: QT cable, button leads to A2 and GND, and the USB-C plug from the tower.
 11. **Close.** Tower rear cover on with four M3 × 8 countersunk. Stick on the six bumpers.
 
 <details>
@@ -168,7 +170,7 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 | Joint | Qty | Fastener | Threads into | Driven from | Tool |
 |---|:---:|---|---|---|---|
 | Panel to frame | 6 | M3 × 10 socket head | the panel's own M3 sockets | rear of the frame, in 17 mm deep counterbores | 2.5 mm hex |
-| Tower to frame | 2 | M3 × 10 countersunk | inserts in the tower's joint bosses, through the frame's tabs | the rear, through the tower's service opening | 2 mm hex, shaft ≥ 50 mm |
+| Tower to frame | 2 | M3 × 10 countersunk | inserts in the tower's joint bosses, through the frame's tabs | the rear: through the open tower, or through two Ø7 holes in its rear cover | 2 mm hex, shaft ≥ 50 mm |
 | Foot to frame | 2 | M3 × 8 socket head | inserts in the frame's bottom wall | below | 2.5 mm hex |
 | Tower rear cover | 4 | M3 × 8 countersunk | inserts in the tower's rear posts | rear | 2 mm hex |
 | USB-C socket to cover | 2 | M3 × 8 countersunk | the socket's own M3 nuts | outside of the cover | 2 mm hex |
@@ -192,7 +194,7 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 | Swap the encoder board | tower cover and knobs off, unplug the QT cable, undo the four nuts, lift it out the back | **4** + 4 nuts |
 | Swap the USB-C socket | tower cover off, two screws, unplug it from the MatrixPortal | **6** |
 | Swap the MatrixPortal or the panel | tower cover off and pull the USB-C plug back; unplug QT and button leads through the window; six panel screws; lift the panel out the front | **10** |
-| Take the tower off | tower cover off, pull the cables back through the slot, two joint screws from the rear | **6** |
+| Take the tower off | unplug the QT cable, button leads and USB-C at the MatrixPortal through the service window; two joint screws through the cover's access holes; slide the tower off | **2** |
 
 > [!TIP]
 > To release the button, turn it so its two latches face left and right, then press them with a flat screwdriver from the rear opening. The tower cover comes away with the USB-C socket on its lead, so leave that cable some slack.
@@ -204,7 +206,8 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 
 | Check | Assumed | If yours differs |
 |---|---|---|
-| Which end of the panel has the HUB75 **input**, and where the MatrixPortal's USB-C port lands | input at the tower end; port about 4 mm inside the panel edge, 25–28 mm behind the front rim | the six sockets are symmetric, so the panel can go in either way up; otherwise bring the USB-C lead in through the service window |
+| Cable lengths from the tower to the panel centre | USB-C socket lead ≥ 250 mm, QT cable 300 mm, button leads ≥ 300 mm | buy longer, or move the window with `display_frame` · `window_x0`, `window_x1` |
+| Panel power connector | not on the maker drawing; modelled on the centre bar below the MatrixPortal | nothing in the enclosure depends on it |
 | Panel depth, socket face to LED face | 13 mm (maker drawing) | `display_frame` · `panel_t` |
 | Depth of the panel's M3 sockets | at least 4 mm | use M3 × 8 if shallower |
 | Your USB-C socket | 28 mm hole spacing, M3 nuts, flange within 37 × 11 mm, 8.3 mm thick | `tower_rear_cover` · `usb_pitch`, `usb_slot_w`, `usb_slot_h` |
@@ -252,9 +255,9 @@ A button on the front face is pushed horizontally about 10 cm above the desk, so
 
 <br>
 
-The USB-C socket bolts to the inside of the tower's rear cover and shows through a 14 × 8 mm opening. Its lead runs up the tower and through the cable slot into the MatrixPortal. The same slot carries the QT cable and the button leads the other way. A tongue on the tower keys into that slot and takes the shear.
+The USB-C socket bolts to the inside of the tower's rear cover and shows through a 14 × 8 mm opening. Its lead runs up the tower, through the cable slot and along the back of the panel to the MatrixPortal at the panel's centre. The same slot carries the QT cable and the button leads the other way. A tongue on the tower keys into that slot and takes the shear.
 
-Two tabs on the back edge of the frame pass through slots in the tower wall and are screwed from the rear into bosses inside the tower. The tab holes sit 0.3 mm off the insert axes, so the countersunk screws draw the seam shut. Nothing shows on the tower's outer side.
+Two tabs on the back edge of the frame pass through slots in the tower wall and are screwed from the rear into bosses inside the tower. The tab holes sit 0.3 mm off the insert axes, so the countersunk screws draw the seam shut. Nothing shows on the tower's outer side. Two plain Ø7 holes in the tower's rear cover line up with the screws, so the tower comes off without opening the cover; they are left unchamfered so they read as access holes rather than countersinks.
 
 </details>
 
@@ -293,7 +296,7 @@ The renders are made in Blender from a glTF export of the assembly. The scripts 
 |---|---|
 | ❌ Printed or built | never; the remix rules need a build and a photo before this goes upstream |
 | ✅ Firmware on hardware | flashed and run on a MatrixPortal S3: display, encoders, knob presses, randomizer button and 35 patterns loaded |
-| ⚠️ MatrixPortal position | the cable slot and service window are placed for an assumed position |
+| ℹ️ MatrixPortal | velcroed across the panel's centre bar, as on the owner's build; the service window sits behind it |
 | ⚠️ USB-C socket | modelled from a vendor drawing; flange width and nut depth are estimates |
 | ℹ️ Knob LEDs | switched off in firmware: they sit under the encoder bodies and showed only a faint underglow at full level |
 | ℹ️ No bezel | a 0.5 mm gap shows around the panel, and the LED face sits 1 mm below the rim |

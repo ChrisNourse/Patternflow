@@ -47,7 +47,7 @@ def pick(o):
     if p.startswith("usb_c_panel_mount"): return M["zinc"] if n.startswith(("nut", "usb_c_port")) else M["conn"]
     if n.startswith("insert") or n.startswith("m3_insert") or n.startswith("power_post"): return M["brass"]
     if n.startswith(("washer", "nut", "bushing", "terminal_")): return M["zinc"]
-    if n.startswith("bumper"): return M["rubber"]
+    if n.startswith("bumper") or n.startswith("velcro"): return M["rubber"]
     if n.startswith("pcb"): return M["pcb"]
     if n == "led_face": return M["ledface"]
     if n in ("back_shell", "locating_pin_a", "locating_pin_b"): return M["panelshell"]
@@ -147,7 +147,7 @@ def hide(names, h=True):
         for c in occ[n].children: c.hide_render = h
 
 TX = 120
-RULES = [("led_panel", (0, -150, 0)), ("display_demo_pattern", (0, -150, 0)), ("matrixportal", (0, -70, 0)), ("panel_screw", (0, 60, 0)),
+RULES = [("led_panel", (0, -150, 0)), ("display_demo_pattern", (0, -150, 0)), ("matrixportal", (0, -95, 135)), ("velcro_pad", (0, -125, 135)), ("panel_screw", (0, 60, 0)),
  ("control_tower", (TX, 0, 0)), ("tower_rear_cover", (TX, 150, 0)), ("cover_screw", (TX, 195, 0)), ("usb_screw", (TX, 195, 0)), ("usb_c_panel_mount", (TX, 118, 0)),
  ("quad_encoder", (TX, 105, 0)), ("encoder_nut_washer", (TX, -32, 0)), ("sanwa", (TX, 0, 75)), ("joint_screw", (0, 70, 0)),
  ("Bumpers 10 mm - tower", (TX, 0, -35)), ("left_foot", (-40, 0, -110)), ("foot_screw", (-40, 0, -165)), ("Bumpers 10 mm - foot", (-40, 0, -145)), ("knob", (TX, -70, 0))]
@@ -168,7 +168,7 @@ def ex_moves(rear):
         out[n] = mv
     return out
 CALL = [("display_frame:1", 1), ("led_panel:1", 2), ("matrixportal_s3:1", 3), ("control_tower:1", 4), ("tower_rear_cover:1", 5),
- ("left_foot:1", 6), ("knob:1", 7), ("quad_encoder_5752:1", 8), ("sanwa_obsf30:1", 9), ("encoder_nut_washer_m7:1", 10), ("usb_c_panel_mount:1", 11),
+ ("left_foot:1", 6), ("knob:1", 7), ("quad_encoder_5752:1", 8), ("sanwa_obsf30:1", 9), ("encoder_nut_washer_m7:1", 10), ("usb_c_panel_mount:1", 11), ("velcro_pad:1", 18),
  ("panel_screw_1:1", 12), ("joint_screw_1:1", 17), ("foot_screw_1:1", 13), ("cover_screw_1:1", 14), ("usb_screw_1:1", 14),
  ("m3_heatset_insert:1", 15), ("m3_heatset_insert:3", 15), ("m3_heatset_insert:5", 15),
  ("Bumpers 10 mm - tower (4):1", 16), ("Bumpers 10 mm - foot (2):1", 16)]
