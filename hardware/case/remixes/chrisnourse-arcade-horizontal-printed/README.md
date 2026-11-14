@@ -3,7 +3,7 @@ License: CC-BY-SA-4.0
 Based on: original design; horizontal layout after mbchars-horizontal-desktop-printed
 Fits: Adafruit MatrixPortal S3 (5778) + Adafruit I2C Quad Rotary Encoder breakout (5752) + Sanwa OBSF-30; 64×32 P5 HUB75 panel, 319.7 × 159.7 mm, with six M3 sockets on a 304 × 140 mm pattern
 Material: PLA or PETG; Elegoo Neptune 4 Max; 0.4 mm nozzle; 0.20 mm layers; 4 walls; no supports on any part
-Verified: not yet built — CAD only (SolidCraft 0.41.0). Print `fit_coupon` first.
+Verified: not yet built — CAD only (SolidCraft 0.41.0).
 
 <p align="center">
   <img src="images/hero.jpg" alt="Front three-quarter render: an LED matrix in a one-piece frame, with a control tower on the right carrying four knobs and a red arcade button on top" width="860">
@@ -13,7 +13,7 @@ Verified: not yet built — CAD only (SolidCraft 0.41.0). Print `fit_coupon` fir
 
 <p align="center">
   <b>A horizontal Patternflow you can slam.</b><br>
-  One-piece frame · four glowing knobs · a Sanwa arcade button that rerolls everything.
+  One-piece frame · four knobs · a Sanwa arcade button that rerolls everything.
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@ Verified: not yet built — CAD only (SolidCraft 0.41.0). Print `fit_coupon` fir
 </p>
 
 > [!WARNING]
-> **Nothing here has been printed or built yet**, and the firmware has not run on a board. Print [`fit_coupon`](stl/fit_coupon.stl) and check [the measurements below](#-before-you-print-the-big-parts) before committing filament to the big parts.
+> **Nothing here has been printed or built yet**, and the firmware has not run on a board. Check [the measurements below](#-before-you-print-the-big-parts) before committing filament to the big parts.
 
 ## ✨ At a glance
 
@@ -85,7 +85,6 @@ The numbers match the callouts above.
 | 5 | [`tower_rear_cover`](stl/tower_rear_cover.stl) | 1 | 59 × 176 × 3 | 31 cm³ |
 | 6 | [`left_foot`](stl/left_foot.stl) | 1 | 30 × 110 × 15 | 48 cm³ |
 | 7 | [`knob`](stl/knob.stl) | 4 | Ø16 × 16 | 2.6 cm³ |
-| — | [`fit_coupon`](stl/fit_coupon.stl) | 1 | 50 × 140 × 14 | 24 cm³ |
 
 ### Electronics
 
@@ -93,7 +92,7 @@ The numbers match the callouts above.
 |:---:|---|:---:|---|
 | 2 | 64×32 P5 HUB75 panel, 319.7 × 159.7 × 13 mm | 1 | needs six M3 sockets on the back: x = 0, ±152 and y = ±70 from centre |
 | 3 | Adafruit MatrixPortal S3 ([5778](https://www.adafruit.com/product/5778)) | 1 | plugs onto the panel's HUB75 input |
-| 8 | Adafruit I2C Quad Rotary Encoder breakout ([5752](https://www.adafruit.com/product/5752)) + 4 PEC11-pinout encoders | 1 | 6 mm D shafts, M7 bushings; clear shafts show the NeoPixels |
+| 8 | Adafruit I2C Quad Rotary Encoder breakout ([5752](https://www.adafruit.com/product/5752)) + 4 PEC11-pinout encoders | 1 | 6 mm D shafts, M7 bushings |
 | 9 | Sanwa OBSF-30 | 1 | snap-in, 30 mm hole |
 | 11 | Flanged panel-mount USB-C extension | 1 | 37 mm flange, M3 nuts 28 mm apart, 8.3 mm thick, USB-C plug on a lead of 250 mm or more |
 | — | STEMMA QT cable, 200–300 mm | 1 | encoder board → MatrixPortal |
@@ -121,7 +120,7 @@ Firmware for this hardware is on branch `matrixportal-s3-v2`. Build it with `pio
 |---|---|---|
 | 🔴 Randomizer | OBSF-30 switch **NO** | MatrixPortal **A0** (GPIO12) |
 | | OBSF-30 switch **COM** | MatrixPortal **GND** |
-| 🎛️ Knobs and their LEDs | 5752 STEMMA QT | MatrixPortal STEMMA QT (I2C, 0x49) |
+| 🎛️ Knobs (and the breakout's LEDs) | 5752 STEMMA QT | MatrixPortal STEMMA QT (I2C, 0x49) |
 | ⚡ Power | panel-mount USB-C socket | MatrixPortal USB-C |
 | 🖥️ Display | MatrixPortal | panel HUB75 input and power leads |
 
@@ -139,18 +138,11 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 
 | Part | Face on the bed | Watch for |
 |---|---|---|
-| `fit_coupon` | deck face | **print it first** |
 | `display_frame` | rear wall | 327 × 167 mm footprint; one 24 mm bridge over the cable slot; a 0.2 mm bridge layer in each screw counterbore that the screw pushes through |
 | `control_tower` | deck (top) | 182 mm tall on a 70 × 80 mm base |
 | `tower_rear_cover` | outer face | flat plate |
 | `left_foot` | desk face | 0.2 mm bridge layers in the two counterbores |
-| `knob` | top face | **translucent** filament so the NeoPixels glow through the 1.2 mm top |
-
-**On the coupon, check three things:**
-
-- [ ] The OBSF-30 snaps in and its latches hold on the 3 mm land.
-- [ ] An encoder nut and washer engage fully on the 2.5 mm wall.
-- [ ] An M3 insert presses cleanly into the pilot.
+| `knob` | top face | any filament |
 
 ## 🔧 Build
 
@@ -284,6 +276,8 @@ Sources are native SolidCraft files in [`source/`](source), one per part, linked
 > [!CAUTION]
 > Several fillets and chamfers are picked by position and do not follow their parameters: the tongue chamfer, the tower's post radii, and the frame's rib and foot-block radii. After moving those features, re-pick the edges.
 
+`fit_coupon` (in `source/` and `stl/`) is a tuning piece, not part of the build: it carries the button land, the encoder wall and an insert pilot for checking fits on your printer before changing those parameters.
+
 The renders are made in Blender from a glTF export of the assembly. The scripts are in [`images/blender/`](images/blender). The engineering record is in [`cad-review.md`](cad-review.md).
 
 ## 🚧 Status
@@ -294,6 +288,7 @@ The renders are made in Blender from a glTF export of the assembly. The scripts 
 | ❌ Firmware on hardware | compiles, not flashed |
 | ⚠️ MatrixPortal position | the cable slot and service window are placed for an assumed position |
 | ⚠️ USB-C socket | modelled from a vendor drawing; flange width and nut depth are estimates |
+| ⚠️ Knob LEDs hidden | the breakout's NeoPixels sit under the encoder bodies, behind the tower's front wall, so their glow is not visible from outside |
 | ℹ️ No bezel | a 0.5 mm gap shows around the panel, and the LED face sits 1 mm below the rim |
 | ℹ️ Open service window | the MatrixPortal is exposed at the back; no hatch is designed |
 
