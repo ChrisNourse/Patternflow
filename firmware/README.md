@@ -124,6 +124,19 @@ underneath a path it cannot encode.
 The Arduino IDE path still works and is documented below; it is what the older
 guides describe. Just install core **2.0.x** rather than the latest.
 
+### Other boards (Adafruit MatrixPortal S3)
+
+The stock Patternflow PCB is the default. Other hardware is a **board profile**
+in `patternflow/src/boards/`, picked by one switch, `PATTERNFLOW_BOARD`:
+`pio run -e matrixportal_s3` builds the
+[Adafruit MatrixPortal S3](https://www.adafruit.com/product/5778) with a 64x32
+FM6126A panel, the [I2C Quad Rotary Encoder](https://www.adafruit.com/product/5752)
+(knobs and their NeoPixels over STEMMA QT) and a randomizer button on A0. In the
+Arduino IDE, put `#define PATTERNFLOW_BOARD BOARD_MATRIXPORTAL_S3` in
+`features/overrides.h`. Wiring, IDE settings, what the button and LEDs do, and
+which upstream files carry a hook are in
+[`patternflow/src/boards/README.md`](patternflow/src/boards/README.md).
+
 ### Arduino IDE board settings
 - **Board:** ESP32S3 Dev Module
 - **PSRAM:** OPI PSRAM
