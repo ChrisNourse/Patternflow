@@ -112,14 +112,14 @@ inline void begin() {
     Serial.printf("[ENC] seesaw at 0x%02X reports product %lu, expected 5752\n",
                   PF_SEESAW_ADDR, (unsigned long)product);
   }
-#if PF_NEOROTARY_LEDS
+  // Always, even with PF_NEOROTARY_LEDS off: the breakout keeps its last
+  // colours through an ESP reset, so they are cleared here once.
   pixelsOk = pixels.begin(PF_SEESAW_ADDR);
   if (pixelsOk) {
     pixels.setBrightness(0);   // 0 = no library scaling; levels are ours
     pixels.clear();
     pixels.show();
   }
-#endif
   ss.pinModeBulk(SWITCH_MASK, INPUT_PULLUP);
   for (int i = 0; i < 4; i++) {
     int32_t p;
