@@ -109,6 +109,8 @@
 #include "src/core_display_http.h"
 #include "src/core_wifi_http.h"
 #include "src/core_knobs_http.h"
+// Board hooks (src/boards/): empty on the stock PCB.
+#include "src/boards/pf_board_runtime.h"
 #include "src/core_loop_sync.h"
 #include "src/core_net_task.h"
 
@@ -482,6 +484,7 @@ void setup() {
   reportHeap("boot");
   initEncoders();
   initDisplay();
+  PFBoard::begin();   // after the display: see src/boards/pf_encoders_seesaw.h
   reportHeap("after display");
 
   nvsUsable = prefs.begin("patternflow", false);
@@ -709,6 +712,9 @@ void drawScreenHeader(const char* title) {
   dma_display->drawFastHLine(4, 15, dma_display->width() - 8, pfRuleC());
 }
 
+// Compact layouts for short panels; PF_COMPACT_SCREEN is empty on stock.
+#include "src/boards/pf_compact_ui.h"
+
 // ── The info screens ───────────────────────────────────────────
 //
 // The overlays a person reaches with a longpress: NETWORK, the knob map, the
@@ -730,6 +736,7 @@ void drawScreenHeader(const char* title) {
 // way the SELECT screen wraps it, since a community pattern's name is as
 // likely to be "Two-stream phase-space vortices" as "Origin".
 void drawContentNotice() {
+  PF_COMPACT_SCREEN(PFCompactUi::contentNotice());
   char name[MODULE_NAME_BYTES];
   asciiFold(currentContentName(), name, sizeof(name));
   dma_display->setRotation(1);
@@ -742,6 +749,7 @@ void drawContentNotice() {
 // Label plus a thin LED-orange level bar on one shared scrim — the bar
 // makes the level readable at a glance mid-turn, without watching digits.
 void drawBrightnessNotice() {
+  PF_COMPACT_SCREEN(PFCompactUi::brightnessNotice());
   char buf[24];
   int pct = (int)((currentBrightness * 100 + 127) / 255);
   snprintf(buf, sizeof(buf), "BRIGHTNESS %d%%", pct);
@@ -790,6 +798,7 @@ void drawBrightnessNotice() {
 // like the SELECT overlay. The 64px line width fits ~10 chars at text
 // size 1, hence the stacked layout and the IP split across two lines.
 void drawNetworkInfo() {
+  PF_COMPACT_SCREEN(PFCompactUi::networkInfo());
   dma_display->setRotation(1);
   dma_display->fillScreen(0);
 
@@ -912,6 +921,7 @@ void drawNetworkInfo() {
 //
 // Drawn PORTRAIT like the other info screens.
 void drawPausedScreen() {
+  PF_COMPACT_SCREEN(PFCompactUi::pausedScreen());
   dma_display->setRotation(1);
   dma_display->fillScreen(0);
 
@@ -957,6 +967,7 @@ void drawPausedScreen() {
 // the main loop is blocked inside handleClient() for the whole upload;
 // pass -1 when drawing from the loop.
 void drawUpdateScreen(int uploadPct) {
+  PF_COMPACT_SCREEN(PFCompactUi::updateScreen(uploadPct));
   dma_display->setRotation(1);
   dma_display->fillScreen(0);
 
@@ -1022,6 +1033,7 @@ void drawUpdateScreen(int uploadPct) {
 // for a moment while its knob is being turned. Same throttled-redraw scheme
 // as the NETWORK screen (see netInfoDrawnAtMs).
 void drawKnobMap() {
+  PF_COMPACT_SCREEN(PFCompactUi::knobMap());
   dma_display->setRotation(1);
   dma_display->fillScreen(0);
 
@@ -1096,6 +1108,7 @@ static int visiblePatternRank(int idx) {
 }
 
 void drawSelectingMode() {
+  PF_COMPACT_SCREEN(PFCompactUi::selectingMode());
   uint16_t screenH = dma_display->height();
   const int visN = visiblePatternCount();
   const int visI = visiblePatternRank(currentPatternIdx);
@@ -1149,6 +1162,7 @@ void drawSelectingMode() {
 // breaks the same way a long pattern name does — the panel is 64 px wide in
 // portrait, which is about ten characters a line.
 void drawBannerOverlay() {
+  PF_COMPACT_SCREEN(PFCompactUi::bannerOverlay());
   if (!PatternflowBanner::active()) return;
 
   char text[PatternflowBanner::MESSAGE_BYTES];
@@ -1482,6 +1496,7 @@ void loop() {
                        currentMode == MODE_RUNNING, chromeVisible(),
                        currentPatternIdx, (int)currentMode};
     PFFeatures::loop(frame);
+    PFBoard::loop(frame);   // src/boards/; empty on the stock PCB
   }
 
   // Value-initialised, and it has to be. PFInputFrame is a plain ABI struct

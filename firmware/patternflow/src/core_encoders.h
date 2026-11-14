@@ -8,6 +8,20 @@ volatile long     encPos[4]    = {0, 0, 0, 0};   // sub-steps; 4 per detent
 volatile uint8_t  encState[4]  = {0, 0, 0, 0};   // last ACCEPTED (A<<1)|B
 volatile uint32_t encLastUs[4] = {0, 0, 0, 0};   // time of last accepted edge
 
+// A board whose knobs are not GPIO quadrature (PF_ENCODER_BACKEND, see
+// src/boards/pf_board.h) brings its own backend here. It writes encPos, so
+// everything below - getClicks, the /knobs settings - works unchanged, and it
+// may define PF_BUTTON_BEGIN / PF_BUTTON_READ for switches that are not GPIOs.
+#if PF_ENCODER_BACKEND == PF_ENC_SEESAW
+#include "boards/pf_encoders_seesaw.h"
+#endif
+#ifndef PF_BUTTON_BEGIN
+#define PF_BUTTON_BEGIN(p) pinMode((p), INPUT_PULLUP)
+#endif
+#ifndef PF_BUTTON_READ
+#define PF_BUTTON_READ(p) digitalRead(p)
+#endif
+
 // Quadrature decode with two bounce guards.
 //
 // These are mechanical contacts and the board gives them no help — the A/B
@@ -137,13 +151,13 @@ struct Button {
   bool longPressFired = false;
   bool clickedFlag = false;
 
-  void begin(int p) { pin = p; pinMode(pin, INPUT_PULLUP); }
+  void begin(int p) { pin = p; PF_BUTTON_BEGIN(pin); }
 
   // Single edge scanner — call once per frame (readInputFrame does). All
   // press-state transitions live here, so clicked() / longPressed() can't
   // race each other on a release that lands between their calls.
   bool pressed() {
-    bool cur = digitalRead(pin);
+    bool cur = PF_BUTTON_READ(pin);
     uint32_t now = millis();
     if (cur != lastState && (now - lastChangeMs) > PF_SHARED_BUTTON_DEBOUNCE_MS) {
       lastState = cur;
@@ -161,7 +175,7 @@ struct Button {
     return false;
   }
 
-  bool isDown() { return digitalRead(pin) == LOW; }
+  bool isDown() { return PF_BUTTON_READ(pin) == LOW; }
 
   // One-shot: true once after a short press-and-release. Consume every
   // frame — an unread click stays latched until the next clicked() call.
@@ -214,6 +228,9 @@ struct InputFrame {
 Button btn1, btn2, btn3, btn4;
 
 inline void initEncoders() {
+#if PF_ENCODER_BACKEND != PF_ENC_GPIO
+  pfEncoderBackendInit();   // the board's backend (src/boards/); no GPIO ISRs
+#else
   pinMode(ENC1_A, INPUT_PULLUP); pinMode(ENC1_B, INPUT_PULLUP);
   pinMode(ENC2_A, INPUT_PULLUP); pinMode(ENC2_B, INPUT_PULLUP);
   pinMode(ENC3_A, INPUT_PULLUP); pinMode(ENC3_B, INPUT_PULLUP);
@@ -228,6 +245,7 @@ inline void initEncoders() {
   attachInterrupt(ENC2_A, isr2, CHANGE); attachInterrupt(ENC2_B, isr2, CHANGE);
   attachInterrupt(ENC3_A, isr3, CHANGE); attachInterrupt(ENC3_B, isr3, CHANGE);
   attachInterrupt(ENC4_A, isr4, CHANGE); attachInterrupt(ENC4_B, isr4, CHANGE);
+#endif
 
   btn1.begin(ENC1_SW);
   btn2.begin(ENC2_SW);

@@ -48,8 +48,9 @@ OUT = SKETCH / "data" / "patterns"
 BUILD = ROOT / "modules" / ".build"
 PIO_HOME = Path(os.environ.get("PLATFORMIO_CORE_DIR", Path.home() / ".platformio"))
 
-PANEL_W = 128
-PANEL_H = 64
+# The firmware's panel size; the loader refuses a module built for another.
+# PF_MODULE_PANEL=64x32 builds for a board profile's panel (src/boards/).
+PANEL_W, PANEL_H = (int(v) for v in os.environ.get("PF_MODULE_PANEL", "128x64").split("x"))
 
 # -mlongcalls routes every call through an l32r literal, and
 # -mtext-section-literals keeps those literals inside .text. Combined with

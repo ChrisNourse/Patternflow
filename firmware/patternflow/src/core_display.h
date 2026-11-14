@@ -8,6 +8,19 @@
 // 메인 .ino에서 생성할 디스플레이 객체를 모든 패턴에서 접근할 수 있게 열어둠
 extern MatrixPanel_I2S_DMA *dma_display;
 
+// Panel timing a board profile may change (src/boards/). The defaults are the
+// stock panel's values below, and the long comment in initDisplay() is about
+// them. PF_DISP_MIN_REFRESH 0 leaves the driver's own default.
+#ifndef PF_DISP_I2S_SPEED
+#define PF_DISP_I2S_SPEED HUB75_I2S_CFG::HZ_15M
+#endif
+#ifndef PF_DISP_MIN_REFRESH
+#define PF_DISP_MIN_REFRESH 240
+#endif
+#ifndef PF_DISP_LATCH_BLANK
+#define PF_DISP_LATCH_BLANK 2
+#endif
+
 inline void initDisplay() {
   HUB75_I2S_CFG::i2s_pins _pins = {
     R1_PIN, G1_PIN, B1_PIN, R2_PIN, G2_PIN, B2_PIN,
@@ -63,9 +76,11 @@ inline void initDisplay() {
   // at a slower pixel clock the scan falls behind the blit, which then writes
   // rows of the buffer that is still on the panel, and needs a wait it does
   // not have.
-  mxconfig.i2sspeed         = HUB75_I2S_CFG::HZ_15M;
-  mxconfig.min_refresh_rate = 240;
-  mxconfig.latch_blanking   = 2;
+  mxconfig.i2sspeed         = PF_DISP_I2S_SPEED;
+#if PF_DISP_MIN_REFRESH > 0
+  mxconfig.min_refresh_rate = PF_DISP_MIN_REFRESH;
+#endif
+  mxconfig.latch_blanking   = PF_DISP_LATCH_BLANK;
 
   dma_display = new MatrixPanel_I2S_DMA(mxconfig);
   if (!dma_display->begin()) {

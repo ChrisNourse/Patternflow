@@ -25,6 +25,12 @@
 #endif
 #endif
 
+// ── Board selection (PATTERNFLOW_BOARD) ─────────────────────────────────
+// A variant board's profile defines its hardware values here, before the
+// guarded defaults below. The stock Patternflow PCB profile defines nothing.
+// See src/boards/README.md.
+#include "src/boards/pf_board.h"
+
 // --- Arduino macro detox ---
 // Arduino.h defines PI / TWO_PI / HALF_PI / DEG_TO_RAD / RAD_TO_DEG / EULER as
 // bare object-like macros, so a pattern that declares its own constant with
@@ -91,6 +97,7 @@ constexpr float EULER      = 2.71828182845904523536f;
 #define PANEL_GEOMETRY PF_SHARED_PANEL_GEOM_DEFAULT
 #endif
 
+#ifndef PANEL_PHYS_W   // a board profile may define its own geometry (src/boards/)
 #if PANEL_GEOMETRY == PANEL_GEOM_64x64_SINGLE
   #define PANEL_PHYS_W PF_SHARED_PANEL_GEOM_64x64_SINGLE_PHYS_W
   #define PANEL_PHYS_H PF_SHARED_PANEL_GEOM_64x64_SINGLE_PHYS_H
@@ -110,6 +117,7 @@ constexpr float EULER      = 2.71828182845904523536f;
   #define PANEL_RES_W  PF_SHARED_PANEL_GEOM_128x64_SINGLE_RES_W
   #define PANEL_RES_H  PF_SHARED_PANEL_GEOM_128x64_SINGLE_RES_H
 #endif
+#endif  // PANEL_PHYS_W
 
 #if PANEL_RES_W != (PANEL_PHYS_W * PANEL_CHAIN)
 #error "PANEL_RES_W must equal PANEL_PHYS_W * PANEL_CHAIN"
@@ -169,7 +177,9 @@ constexpr float EULER      = 2.71828182845904523536f;
 #define PANEL_MBI5124      4
 #define PANEL_DP3246       5
 
+#ifndef PANEL_PROFILE
 #define PANEL_PROFILE  PANEL_STANDARD   // ← change ONLY if the panel stays dark
+#endif
 
 #if   PANEL_PROFILE == PANEL_HIGHREFRESH
   #define HUB75_DRIVER HUB75_I2S_CFG::FM6126A
@@ -186,6 +196,7 @@ constexpr float EULER      = 2.71828182845904523536f;
 #endif
 
 // --- HUB75 Pin Mapping (ESP32-S3) ---
+#ifndef R1_PIN   // a board profile may route the panel elsewhere (src/boards/)
 #define R1_PIN  42
 #define G1_PIN  41
 #define B1_PIN  40
@@ -200,8 +211,10 @@ constexpr float EULER      = 2.71828182845904523536f;
 #define LAT_PIN 47
 #define OE_PIN  14
 #define CLK_PIN 2
+#endif  // R1_PIN
 
 // --- Encoder Pin Mapping ---
+#ifndef ENC1_A   // a board profile may route (or virtualise) the encoders (src/boards/)
 // ENCn is the encoder at the front-panel Kn position (verified on the
 // board) — no cross-routing; keep LOGICAL_TO_PHYSICAL_KNOB an identity.
 // Encoder 1: Hue Control
@@ -223,12 +236,15 @@ constexpr float EULER      = 2.71828182845904523536f;
 #define ENC4_A   7
 #define ENC4_B   18
 #define ENC4_SW  1
+#endif  // ENC1_A
 
 // --- Hardware Settings ---
 // 0 for the official Bourns PEC11R-4220F-S0024 (used on the simplified
 // revision board); set to 1 if rotation reads reversed (e.g. AliExpress
 // clones, or encoders mounted on the back of the PCB).
+#ifndef INVERT_ENCODER
 #define INVERT_ENCODER 0
+#endif
 
 // Contact-bounce filter for the encoder A/B lines, in microseconds. These are
 // mechanical contacts with no hardware help: the pull-ups are the ESP32's
@@ -242,7 +258,9 @@ constexpr float EULER      = 2.71828182845904523536f;
 // Raise it if a knob still double-counts; set it to 0 to disable the filter.
 #define ENC_BOUNCE_US 500
 
+#ifndef DEFAULT_BRIGHTNESS
 #define DEFAULT_BRIGHTNESS 204  // 80% (0-255)
+#endif
 
 // --- Sleep mode ---
 // Turns the panel off and idles the ESP32 without unplugging anything. The
