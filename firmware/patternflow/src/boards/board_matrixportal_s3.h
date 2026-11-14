@@ -146,6 +146,14 @@
 #endif
 #endif
 
+// ── Randomizer button ──────────────────────────────────────────────────
+// A0 = GPIO12, free on this board: not HUB75, not I2C (16/17), not the
+// Up/Down buttons (6/7), NeoPixel (4), status LED (13), LIS3DH INT (15) or the
+// boot strap (0). Wire the arcade button's COM and NO tabs to A0 and GND.
+#ifndef PF_RANDOM_BTN_PIN
+#define PF_RANDOM_BTN_PIN 12
+#endif
+
 // ── Onboard Up/Down buttons: previous / next pattern ───────────────────
 #ifndef BOARD_BTN_UP_PIN
 #define BOARD_BTN_UP_PIN 6
