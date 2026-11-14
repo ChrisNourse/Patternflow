@@ -140,9 +140,11 @@
 #define ENC4_B  -1
 #define ENC4_SW (PF_SEESAW_VPIN_BASE + 3)
 
-// The breakout's four NeoPixels, one per knob (pf_neorotary_leds.h).
+// The breakout's four NeoPixels, one per knob (pf_neorotary_leds.h). Off by
+// default: they sit under the encoder bodies, so even at full level only a
+// faint underglow shows (tried on hardware). Set to 1 to drive them.
 #ifndef PF_NEOROTARY_LEDS
-#define PF_NEOROTARY_LEDS 1
+#define PF_NEOROTARY_LEDS 0
 #endif
 #endif
 

@@ -95,7 +95,9 @@ where it was put and the knobs take it from there.
 
 **Onboard buttons.** Up / Down (GPIO6 / GPIO7) step to the next / previous pattern.
 
-**NeoRotary LEDs.** Each LED's hue is its knob's parameter position (blue at the
+**NeoRotary LEDs (off by default).** The breakout's LEDs sit under the encoder
+bodies and show only as a faint underglow, so `PF_NEOROTARY_LEDS` defaults to 0
+on this board; define it as 1 to drive them. With the feature on: Each LED's hue is its knob's parameter position (blue at the
 bottom of the range, red at the top) and flares while the knob turns; amber with
 K4 breathing in SELECT, dim white on a menu screen, a rainbow chase on randomize,
 off while asleep. Brightness follows the panel's, capped by `PF_NEOROTARY_MAX`.

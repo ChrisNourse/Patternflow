@@ -35,14 +35,13 @@
 #ifndef PF_NEOROTARY_HZ
 #define PF_NEOROTARY_HZ 20
 #endif
-// Per-channel ceiling (0-255). The breakout's LEDs sit under the encoder
-// bodies, so what shows is underglow and it needs the full range. Full white
-// on all four draws ~240 mA; the colours used here light one or two channels.
+// Per-channel ceiling (0-255). The breakout's LEDs sit right under the
+// fingers; full white is glaring and draws ~240 mA for the four.
 #ifndef PF_NEOROTARY_MAX
-#define PF_NEOROTARY_MAX 255
+#define PF_NEOROTARY_MAX 64
 #endif
 #ifndef PF_NEOROTARY_MIN
-#define PF_NEOROTARY_MIN 24
+#define PF_NEOROTARY_MIN 6
 #endif
 
 extern uint8_t currentBrightness;   // patternflow.ino
