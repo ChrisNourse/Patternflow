@@ -12,7 +12,7 @@
 // Tested target: one 64x32 P5 panel with FM6126A-family drivers (320x160 mm),
 // the Adafruit I2C Quad Rotary Encoder breakout (product 5752, "NeoRotary 4")
 // on the STEMMA QT port, and a momentary arcade button (Sanwa OBSF-30) to GND
-// on A0 as the randomizer.
+// on A2 as the randomizer.
 //
 // Every value below is #ifndef-guarded, so features/overrides.h (or a -D flag)
 // can still change any single one of them.
@@ -147,11 +147,14 @@
 #endif
 
 // ── Randomizer button ──────────────────────────────────────────────────
-// A0 = GPIO12, free on this board: not HUB75, not I2C (16/17), not the
+// A2 = GPIO9, on the 8-pin header (TX RX A1 A2 A3 A4 3V GND) and free on this
+// board: not HUB75, not I2C (16/17), not the
 // Up/Down buttons (6/7), NeoPixel (4), status LED (13), LIS3DH INT (15) or the
-// boot strap (0). Wire the arcade button's COM and NO tabs to A0 and GND.
+// boot strap (0). A0 (GPIO12) is only on the 3-pin JST socket and A1 (GPIO3) is
+// a strapping pin, so the default is A2. Wire the arcade button's COM tab to
+// GND and its NO tab to A2.
 #ifndef PF_RANDOM_BTN_PIN
-#define PF_RANDOM_BTN_PIN 12
+#define PF_RANDOM_BTN_PIN 9
 #endif
 
 // ── Onboard Up/Down buttons: previous / next pattern ───────────────────

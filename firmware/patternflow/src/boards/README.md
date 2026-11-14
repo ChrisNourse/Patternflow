@@ -75,8 +75,8 @@ One seesaw count is one detent and becomes one click at the default `/knobs`
 step setting (4); setting a knob to 2 or 1 there doubles or quadruples it.
 
 **Randomizer button (Sanwa OBSF-30 or any momentary switch).** The microswitch's
-**COM** tab to **GND**, its **NO** tab to **A0** (GPIO12) on the MatrixPortal's
-header. No resistor: the pin uses the internal pull-up. Change the pin with
+**COM** tab to **GND**, its **NO** tab to **A2** (GPIO9) on the MatrixPortal's
+8-pin header (TX RX A1 A2 A3 A4 3V GND). A0 is only on the 3-pin JST socket. No resistor: the pin uses the internal pull-up. Change the pin with
 `PF_RANDOM_BTN_PIN`; `-1` removes the feature.
 
 - Short press: a random visible pattern (never the current one) and random
