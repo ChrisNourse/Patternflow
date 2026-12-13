@@ -3,7 +3,7 @@ License: CC-BY-SA-4.0
 Based on: original design; horizontal layout after mbchars-horizontal-desktop-printed
 Fits: Adafruit MatrixPortal S3 (5778) + Adafruit I2C Quad Rotary Encoder breakout (5752) + Sanwa OBSF-30; 64×32 P5 HUB75 panel, 319.7 × 159.7 mm, with six M3 sockets on a 304 × 140 mm pattern
 Material: PLA or PETG; Elegoo Neptune 4 Max; 0.4 mm nozzle; 0.20 mm layers; 4 walls; no supports on any part
-Verified: not yet built — CAD only (SolidCraft 0.41.0).
+Verified: not yet built — CAD only (SolidCraft 0.63.0).
 
 <p align="center">
   <img src="images/hero.jpg" alt="Front three-quarter render: an LED matrix in a one-piece frame, with a control tower on the right carrying four knobs and a red arcade button on top" width="860">
@@ -22,7 +22,7 @@ Verified: not yet built — CAD only (SolidCraft 0.41.0).
   <img src="https://img.shields.io/badge/printed%20parts-5-informational" alt="5 printed parts">
   <img src="https://img.shields.io/badge/supports-none-success" alt="No supports">
   <img src="https://img.shields.io/badge/board-MatrixPortal%20S3-8A2BE2" alt="Board: MatrixPortal S3">
-  <img src="https://img.shields.io/badge/CAD-SolidCraft%200.41-lightgrey" alt="CAD: SolidCraft 0.41">
+  <img src="https://img.shields.io/badge/CAD-SolidCraft%200.63-lightgrey" alt="CAD: SolidCraft 0.63">
 </p>
 
 <p align="center">
@@ -81,8 +81,8 @@ The numbers match the callouts above.
 
 | # | Part | Qty | Size (mm) | Volume |
 |:---:|---|:---:|---|---:|
-| 1 | [`display_frame`](stl/display_frame.stl) | 1 | 327 × 167 × 37 | 265 cm³ |
-| 4 | [`control_tower`](stl/control_tower.stl) | 1 | 73 × 80 × 182 | 214 cm³ |
+| 1 | [`display_frame`](stl/display_frame.stl) | 1 | 349 × 167 × 37 with the joint tabs | 265 cm³ |
+| 4 | [`control_tower`](stl/control_tower.stl) | 1 | 73 × 80 × 182 | 224 cm³ |
 | 5 | [`tower_rear_cover`](stl/tower_rear_cover.stl) | 1 | 59 × 176 × 3 | 31 cm³ |
 | 6 | [`left_foot`](stl/left_foot.stl) | 1 | 30 × 110 × 15 | 48 cm³ |
 | 7 | [`knob`](stl/knob.stl) | 4 | Ø16 × 16 | 2.6 cm³ |
@@ -109,7 +109,7 @@ The numbers match the callouts above.
 | 12 | M3 × 10 socket head, stainless | 6 | panel |
 | 13 | M3 × 8 socket head, stainless | 2 | foot |
 | 14 | M3 × 8 countersunk, stainless | 6 | tower rear cover (4), USB-C socket (2) |
-| 15 | M3 × 5 × 5 mm heat-set insert | 8 | tower joint bosses (2), foot (2), tower rear posts (4) |
+| 15 | M3 × 5.7 mm heat-set insert, 4.6 mm across (CNC Kitchen standard) | 8 | tower joint bosses (2), foot (2), tower rear posts (4) |
 | 17 | M3 × 10 countersunk, stainless | 2 | tower joint, driven from the rear |
 | 16 | Self-adhesive bumper, Ø10 mm | 6 | tower (4), foot (2) |
 | 18 | Hook-and-loop (velcro) pad, about 35 × 30 mm | 1 | MatrixPortal to the panel's centre bar |
@@ -142,7 +142,7 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 
 | Part | Face on the bed | Watch for |
 |---|---|---|
-| `display_frame` | rear wall | 327 × 167 mm footprint; one 24 mm bridge over the cable slot; a 0.2 mm bridge layer in each screw counterbore that the screw pushes through |
+| `display_frame` | rear wall | 349 × 167 mm footprint with the joint tabs; one 24 mm bridge over the cable slot; a 0.2 mm bridge layer in each screw counterbore that the screw pushes through |
 | `control_tower` | deck (top) | 182 mm tall on a 70 × 80 mm base |
 | `tower_rear_cover` | outer face | flat plate |
 | `left_foot` | desk face | 0.2 mm bridge layers in the two counterbores |
@@ -257,13 +257,13 @@ A button on the front face is pushed horizontally about 10 cm above the desk, so
 
 The USB-C socket bolts to the inside of the tower's rear cover and shows through a 14 × 8 mm opening. Its lead runs up the tower, through the cable slot and along the back of the panel to the MatrixPortal at the panel's centre. The same slot carries the QT cable and the button leads the other way. A tongue on the tower keys into that slot and takes the shear.
 
-Two tabs on the back edge of the frame pass through slots in the tower wall and are screwed from the rear into bosses inside the tower. The tab holes sit 0.3 mm off the insert axes, so the countersunk screws draw the seam shut. Nothing shows on the tower's outer side. Two plain Ø7 holes in the tower's rear cover line up with the screws, so the tower comes off without opening the cover; they are left unchamfered so they read as access holes rather than countersinks.
+Two tabs on the back edge of the frame pass through slots in the tower wall and are screwed from the rear into bosses inside the tower. The tab holes sit 0.15 mm off the insert axes, so the countersunk screws draw the seam shut. Nothing shows on the tower's outer side. Two plain Ø7 holes in the tower's rear cover line up with the screws, so the tower comes off without opening the cover; they are left unchamfered so they read as access holes rather than countersinks.
 
 </details>
 
 ## 🛠️ Editing the CAD
 
-Sources are native SolidCraft files in [`source/`](source), one per part, linked into `source/assembly.sc`. Purchased parts live in [`source/hardware/`](source/hardware), and the screws come from SolidCraft's standard-parts library. The assembly has a saved exploded view.
+Sources are native SolidCraft part files (`.scprt`) in [`source/`](source), one per part, linked into `source/assembly.scasm`. They open in SolidCraft 0.57 or newer. Purchased parts live in [`source/hardware/`](source/hardware), and the screws come from SolidCraft's standard-parts library. The assembly has a saved exploded view.
 
 <details>
 <summary><b>Which parameter to change</b> — values shared between files must be changed in both</summary>
@@ -284,7 +284,7 @@ Sources are native SolidCraft files in [`source/`](source), one per part, linked
 </details>
 
 > [!CAUTION]
-> Several fillets and chamfers are picked by position and do not follow their parameters: the tongue chamfer, the tower's post radii, and the frame's rib and foot-block radii. After moving those features, re-pick the edges.
+> The fillets and chamfers followed every move tried in SolidCraft 0.63: the joint tabs, the foot block, the cable slot and the panel centre height. After a larger change, read the timeline for warnings before exporting.
 
 `fit_coupon` (in `source/` and `stl/`) is a tuning piece, not part of the build: it carries the button land, the encoder wall and an insert pilot for checking fits on your printer before changing those parameters.
 

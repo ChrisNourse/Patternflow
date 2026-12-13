@@ -1,8 +1,9 @@
-# CAD review record — arcade horizontal enclosure (revision 4)
+# CAD review record — arcade horizontal enclosure (revision 5)
 
 Skill sections read (mechanical-cad 1.0.23): SKILL.md; engineering-guidance.md (all sections);
-fdm-design-for-print.md; solidcraft.md (application workflow, FDM checks). SolidCraft 0.41.0, live session.
-Checked revision: `source/*.sc` and `stl/*.stl` saved 2026-11-14 (revision 2).
+fdm-design-for-print.md; solidcraft.md (application workflow, FDM checks). Revisions 1 to 4 were made in SolidCraft 0.41.0.
+Checked revision: `source/*.scprt`, `source/assembly.scasm` and `stl/*.stl` as saved by SolidCraft 0.63.0 on 2026-12-13.
+The tables below record revisions 1 to 4 as they were written. The review of 2026-12-13 is at the end, and where it disagrees with a table the review is the current state.
 
 ## Requested outcome
 Horizontal enclosure for an Adafruit MatrixPortal S3 on a 64×32 P5 HUB75 panel, an Adafruit 5752 quad
@@ -138,3 +139,54 @@ The rear cover is not counted as structure. Not tested.
 ## Open items for the owner
 Measure the items in the README's "Measure before you print the big parts"; print `fit_coupon`;
 confirm the MatrixPortal position before printing the frame.
+
+## Review of 2026-12-13 (revision 5)
+
+Scope: review of revision 4 as committed, conversion to part and assembly files, the warnings SolidCraft 0.63.0 raises, and the workarounds revision 4 recorded. The review read mechanical-cad 1.0.23 and took the conversion steps from 1.2.3 of the same skills. The first half ran headless on copies (0.45.0), the second half in the visible application (0.63.0).
+
+### Conversion
+| Step | Result |
+|---|---|
+| Fourteen parts opened in 0.63.0 and saved as `.scprt` | every part rebuilt with 0 errors; each volume equals the 0.41.0 file to 0.01 mm³ (frame 265 225.21, tower 225 436.38, cover 30 186.01, foot 47 785.48, knob 2 622.11) |
+| From-scratch rebuild of every part on copies, 0.63.0 | same volumes; two warnings, both below |
+| Assembly relinked to the `.scprt` files | 13 relinks, no joint conflict, no moved occurrence |
+| Bumpers (two sets) and the velcro pad moved out of the assembly | `hardware/bumpers_tower_10mm.scprt`, `hardware/bumpers_foot_10mm.scprt`, `hardware/velcro_pad.scprt`; the sixteen library screws stay in the assembly |
+| Assembly saved as `assembly.scasm` | 16 links resolve; interference result unchanged (45 pairs, the same hardware artefacts, no printed part in a printed part) |
+
+### Warnings in 0.63.0
+| Warning | Cause | Resolution |
+|---|---|---|
+| frame · "Vent slot (top row, first)": the cut removes no material | the tray blank took the slot as an island of its outline, so the slot was already a hole and the cut only seeded the pattern | the blank's profile now names the slot region as well; the cut does the work. Volume unchanged, warning gone |
+| fit_coupon · "Insert pilot": the cut removes no material | the boss was a ring for the same reason, so the pilot ran the whole boss and was 8 mm deep, not 6 | the boss profile now names both regions; the pilot is 6 mm deep as in the parts. `d24` is `8 mm` (was `8 mm + 0 * deck_t`). `stl/fit_coupon.stl` exported again |
+
+### Workarounds recorded in revisions 3 and 4, tried in 0.63.0
+| Workaround | Result |
+|---|---|
+| Fillets and chamfers "picked by position, re-pick after moving" | they are stored by edge name. `foot_x` −100, `mount_dx` 150, `joint_y_upper` 30 (frame and tower), `cable_slot_z0` 14 and `panel_center_h` 95 each rebuilt with no warning and the volume unchanged to 0.01 mm³, so every blend moved with its feature. The README caution is reworded |
+| 0.8 mm chamfer on the tabs' front edges, refused in 0.41.0 | still refused with the tangent chain; builds with `tangent_chain: false` on the five edges, at 0.8 and at 0.5 mm. Not added: the slot's front corners are square, so the fit does not need it |
+| Tower joint boss, upper root: 45° step in the profile after a blend was refused twice | not tried: it needs the boss sketch redrawn. Open |
+| Frame pocket and cavity layout in two sketches because a profile pick was unreliable | 0.63.0 finds a profile again by its curves on each rebuild, so the reason no longer holds. The merge is not made. Open |
+
+### Findings
+| # | Finding | Class | Evidence | Status |
+|---|---|---|---|---|
+| 1 | The encoder board passes the upper joint boss with 0.2 mm to spare while its shafts are already in the wall | installation path | board half width 10.8 mm; boss inner face at x = 11.0 (`boss_reach` 20.8); boss spans y 20 to 32; the shaft tips reach the wall when the board is at y ≈ 29. The bosses came in revision 4, after the board's path was checked in revision 2 | fixed. `boss_reach` is `tab_hole_x - wall_t + 5 mm`, so the boss face is at x = 13.0 and the board has 2.2 mm. `tab_len` went from 24 to 22 so the tab ends with the boss, 5 mm past the screw axis |
+| 2 | The joint screw does not fit its tab hole as drawn | fit | `draw_offset` 0.3 mm against 0.2 mm of radial clearance (Ø3.4 hole, M3). The assembly shows the screw 4.5 mm³ inside the insert, which is the same 0.3 mm. The seam has no gap to close at nominal | fixed. `draw_offset` is 0.15 mm. The assembly's joint screws moved with the hole |
+| 3 | Joint inserts go in 48 mm inside the rear opening, 3.8 mm from the rear post | assembly access | insert axis x = 18, post face x = 21.8, post from y 67 to 77 | eased. `tab_hole_x` went from 17 to 17.5 in the frame and the tower, so the axis is 4.3 mm from the post. The iron to be used is 6 mm at its thickest and 75 mm long: 1.3 mm beside the post |
+| 4 | The frame's cable slot roof is a 24 mm bridge and the tongue has 0.2 mm under it | print, fit | flat ceiling at z = 21 in the frame's print orientation, 24 × 3.2 mm | fixed in the frame. `slot_roof_relief` 0.4 mm raises the roof alone: 0.6 mm over the tongue there, 0.2 mm on the other three sides. The tower's tongue is unchanged |
+| 5 | The fit coupon tests no joint fit | verification | it carries the button land, the encoder wall and an insert pilot. `tab_fit` 0.3, `tongue_fit` 0.2 and `cover_fit` 0.2 are untested | open |
+| 6 | The front of the tower seam is held by tab bending alone | strength | hand estimate: two 14 × 5 mm tabs give about 4.6 N·m at 40 MPa; the frame and panel held out sideways from the tower, unit on its back, ask about 1.1 N·m. Not tested | accepted, as in revision 4 |
+| 7 | README: frame footprint 327 mm, tower 214 cm³ | documentation | measured 351.1 mm over the tabs and 225.4 cm³ before the fixes; 349.1 mm and 223.8 cm³ after them | fixed |
+| 8 | Dead and stale definitions | structure | frame `root_r` has no consumer; `rib_w` and `root_r` comments name ribs that revision 4 removed; knob `knob_top_t` comment names the NeoPixel glow; coupon `button_cb_d` comment names a sleeve; six diameters `d3` to `d8` each equal `boss_d` where equal constraints would do | open |
+| 9 | Twelve values are typed by hand into two or three files | structure | joint, cable slot, foot, deck and cover values. All agree today | accepted |
+| 10 | Encoder nut on a 5 mm bushing | fit | 2.5 mm wall + 0.5 mm washer + 2 mm nut = 5.0 mm | open. Measure the bushing; leave the washer out if it is short |
+
+Print check on the 0.63.0 meshes, each in its print orientation: every STL is one closed body; faces more than 45° from vertical and off the bed total 300 mm² on the frame and 319 mm² on the tower, all of them hole roofs, the counterbore bridge layers, the 24 mm slot bridge and the 11.6 mm cable hole bridge. The committed STLs of the five build parts match the sources (volume within 0.03 cm³, same bounds).
+
+After the three fixes the frame is 264 915.93 mm³ and the tower 223 810.54 mm³, each with the face count it had and no warning. The assembly shows no printed part in a printed part. `stl/display_frame.stl` and `stl/control_tower.stl` are exported again and closed.
+
+Hardware models. The 17 screws were already parts from SolidCraft's library. The eight inserts were a bare Ø5 × 5 cylinder; they are now `hardware/heatset_insert_m3x5_7.scprt`, the CNC Kitchen M3 × 5.7 built by the Heat-set inserts plugin (0.3.0). The pilots in the frame (2) and the tower (6) are the plugin's holes on the same sketch points, in the same place in the history, tied to `insert_pilot_d` 4.0 and `insert_depth` 6.7. The coupon's pilot has the same two values. The encoder nut and washer stay a local model because the library has no M7.
+
+The narrower pilot left room to move the joint screw. The boss ends where it did, 2.2 mm from the encoder board, with 2.5 mm of wall beside the pilot; the tab ends where it did, 4.5 mm past the screw axis. Tower 223 877.93 mm³ (+67.39), frame 264 938.39 mm³ (+22.46), coupon 23 777.29 mm³ (+11.23): each is the change in pilot volume to the last digit, with the face count it had and no warning. All three STLs are exported again.
+
+Not checked: physical fit, strength, any slicer preview.
