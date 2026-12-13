@@ -108,7 +108,7 @@ The numbers match the callouts above.
 | 10 | Encoder nut and washer | 4 | supplied with the encoders |
 | 12 | M3 × 10 socket head, stainless | 6 | panel |
 | 13 | M3 × 8 socket head, stainless | 2 | foot |
-| 14 | M3 × 8 countersunk, stainless | 6 | tower rear cover (4), USB-C socket (2) |
+| 14 | M3 × 8 button head, stainless | 6 | tower rear cover (4), USB-C socket (2) |
 | 15 | M3 × 5.7 mm heat-set insert, 4.6 mm across (CNC Kitchen standard) | 8 | tower joint bosses (2), foot (2), tower rear posts (4) |
 | 17 | M3 × 10 countersunk, stainless | 2 | tower joint, driven from the rear |
 | 16 | Self-adhesive bumper, Ø10 mm | 6 | tower (4), foot (2) |
@@ -151,7 +151,7 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 ## 🔧 Build
 
 1. **Inserts.** Frame: two into the bottom wall at the left end. Tower: four into the rear faces of the rear corner posts, and two into the joint bosses on the frame-side wall (reach in through the open rear).
-2. **USB-C socket.** Hold it against the inside of the tower's rear cover, lead pointing up. Two M3 × 8 countersunk from the outside.
+2. **USB-C socket.** Hold it against the inside of the tower's rear cover, lead pointing up. Two M3 × 8 button head from the outside.
 3. **Encoder board.** Pass it in through the open rear of the tower, push the four bushings through the front wall, then fit washers and nuts from the front. Plug in the QT cable.
 4. **Button.** Feed the two leads down through the deck hole, connect them to the switch, and snap the OBSF-30 in.
 5. **Knobs.** Push them onto the shafts.
@@ -160,7 +160,7 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 8. **Cables.** Feed them from the tower through the tongue into the frame in this order: QT cable, button leads, USB-C plug. The opening is 19.6 × 11.6 mm.
 9. **Panel.** Stick the MatrixPortal across the panel's centre bar with the hook-and-loop pad, plug the HUB75 ribbon into the panel's input and connect the panel's power leads. Lower the panel into the frame from the front. Drive six M3 × 10 from the rear until snug; the first turn breaks the printed bridge in each counterbore.
 10. **Connect.** Through the service window at the centre: QT cable, button leads to A2 and GND, and the USB-C plug from the tower.
-11. **Close.** Tower rear cover on with four M3 × 8 countersunk. Stick on the six bumpers.
+11. **Close.** Tower rear cover on with four M3 × 8 button head. Stick on the six bumpers.
 
 <details>
 <summary><b>Fastener map</b> — what every screw threads into and how you reach it</summary>
@@ -172,8 +172,8 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 | Panel to frame | 6 | M3 × 10 socket head | the panel's own M3 sockets | rear of the frame, in 17 mm deep counterbores | 2.5 mm hex |
 | Tower to frame | 2 | M3 × 10 countersunk | inserts in the tower's joint bosses, through the frame's tabs | the rear: through the open tower, or through two Ø7 holes in its rear cover | 2 mm hex, shaft ≥ 50 mm |
 | Foot to frame | 2 | M3 × 8 socket head | inserts in the frame's bottom wall | below | 2.5 mm hex |
-| Tower rear cover | 4 | M3 × 8 countersunk | inserts in the tower's rear posts | rear | 2 mm hex |
-| USB-C socket to cover | 2 | M3 × 8 countersunk | the socket's own M3 nuts | outside of the cover | 2 mm hex |
+| Tower rear cover | 4 | M3 × 8 button head | inserts in the tower's rear posts | rear | 2 mm hex |
+| USB-C socket to cover | 2 | M3 × 8 button head | the socket's own M3 nuts | outside of the cover | 2 mm hex |
 | Encoder board | 4 | encoder nuts and washers | the encoder bushings | front | nut driver |
 | Button | — | snap-in | the 3 mm deck land | top | — |
 | Knobs | 4 | push fit | the D shafts | front | — |

@@ -189,4 +189,9 @@ Hardware models. The 17 screws were already parts from SolidCraft's library. The
 
 The narrower pilot left room to move the joint screw. The boss ends where it did, 2.2 mm from the encoder board, with 2.5 mm of wall beside the pilot; the tab ends where it did, 4.5 mm past the screw axis. Tower 223 877.93 mm³ (+67.39), frame 264 938.39 mm³ (+22.46), coupon 23 777.29 mm³ (+11.23): each is the change in pilot volume to the last digit, with the face count it had and no warning. All three STLs are exported again.
 
+
+Rear cover screws (owner request: the countersunk heads' edges showed on the rear panel, and the screws need not be flush). The six holes in `tower_rear_cover` are plain Ø3.4 holes, and the four cover screws and two USB-C screws are M3 × 8 button heads (ISO 7380, head Ø5.7 × 1.65) from the library, seated on the outer face. They stand 1.65 mm proud and reach 5 mm past the cover, as the countersunk ones did. Each head has 0.15 mm of flat face between it and the cover's 0.8 mm edge chamfer. The cover is 30 325.99 mm³ (+139.98, six countersink cones), 50 faces (56 less six cones), no warning.
+
+The same edit found the cover's `tab_hole_x` still at 17 mm after the frame and tower went to 17.5. It is 17.5 now, so the two Ø7 access holes sit on the insert axes again. The assembly shows no printed part in a printed part and no screw in the cover (51 pairs, 274 checked, 0 unchecked). `stl/tower_rear_cover.stl` is exported again and closed. The two joint screws stay countersunk.
+
 Not checked: physical fit, strength, any slicer preview.
