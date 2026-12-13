@@ -90,6 +90,10 @@ const nextConfig: NextConfig = {
       // to the guide's Flash chapter, where the button and the steps are. Only
       // the exact path: /flash/manifest.json and /flash/bin/* are untouched.
       { source: "/flash", destination: "/guide/play#flash", permanent: false },
+      // The QR codes printed for Origin point at /r/c/1 and the numbers after
+      // it. During Seoul Design Festival 2026 they land on the /sdf B2B brand
+      // page; change destination back to "/" when the festival ends.
+      { source: "/r/c/:rest*", destination: "/sdf", permanent: false },
       // The community's workshop came down on 26 October 2026: the map of
       // directions, its threads, and the moderators' territory editor. Its
       // rows stay in the database. A link to any of it, from an old alert, a

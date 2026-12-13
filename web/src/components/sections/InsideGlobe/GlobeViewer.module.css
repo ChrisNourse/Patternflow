@@ -69,6 +69,15 @@
   opacity: 0;
 }
 
+/* On the hero, a line in ink over the prompt saying what the markers are. */
+.hintLead {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0 24px;
+  color: var(--pf-ink);
+  text-wrap: balance;
+}
+
 /* One wording per input method — the mobile card says "tap" too, and having
    the map say "click" beside it read as a leftover. */
 .hintTouch {
@@ -309,8 +318,12 @@
   .hintPointer {
     display: none;
   }
+  /* In a frame this short the prompt lies across the arcs over the globe, so
+     it stands on a strip of the ground's colour. */
   .hintTouch {
     display: inline;
+    padding: 3px 8px;
+    background: var(--pf-cream);
   }
   .kicker {
     padding: 2px 8px;

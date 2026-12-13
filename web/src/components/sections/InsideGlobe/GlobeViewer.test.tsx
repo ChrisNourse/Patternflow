@@ -51,4 +51,19 @@ describe('GlobeViewer', () => {
     const { container } = render(<GlobeViewer />);
     expect(warmed(container)).toBe(TILES.length);
   });
+
+  it('says over the hero’s globe what its markers are, counted from the pins', () => {
+    media.wide = true;
+    const handBuilt = builds.filter((build) => build.kind === 'build' && build.category !== 'in-use');
+    // It says where they are, and the wall beside it says in how many
+    // countries. The wall keeps "by hand".
+    const line = `Where ${handBuilt.length} Patternflows were made`;
+    const { container } = render(<GlobeViewer />);
+    expect(container.textContent).toContain(line);
+    expect(container.textContent).not.toMatch(/by hand/);
+    // The Inside tab counts its entries in its own panel, so its globe keeps the prompt alone.
+    act(() => useAppStore.getState().setHomeTab('inside'));
+    expect(container.textContent).not.toContain(line);
+    expect(container.textContent).toContain('Click a marker to explore');
+  });
 });
