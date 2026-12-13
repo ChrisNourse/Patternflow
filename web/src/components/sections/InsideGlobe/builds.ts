@@ -651,6 +651,63 @@ export const builds: Build[] = [
       'Patternflow sent to RELE in Naples, who take it on as a media partner. It has just arrived, and what it will light up is still to come.',
     links: [{ href: 'https://www.instagram.com/rele_connect/', label: 'RELE on Instagram' }],
   },
+  {
+    id: 'switzerland-philill',
+    title: 'Built with the kids',
+    category: 'builds',
+    slug: 'philill-switzerland',
+    kind: 'build',
+    location: { lat: 46.8182, lng: 8.2275, label: 'Switzerland' },
+    maker: 'philill',
+    date: '2026-11',
+    description:
+      'Built on a rainy day with two kids and their uncle, as a first soldering project. The three boards came from xponentone: one was lost to encoders soldered on the wrong side, and the other two became one Patternflow for each kid. Both kids play Tetris and Pong on theirs.',
+    images: [
+      { src: '/builds/philill/baubles.jpg', alt: "philill's white Patternflow with black knobs, three pixel-art Christmas baubles on the panel" },
+      { src: '/builds/philill/tetris.jpg', alt: 'A white Patternflow seen from above, a game of Tetris on the panel' },
+      { src: '/builds/philill/soldering.jpg', alt: 'A kid soldering one of the boards at the table, the build guide open on a laptop behind' },
+      { src: '/builds/philill/table.jpg', alt: 'A Patternflow standing on its side on a dining table, a pixel-art platform game on the panel and a power bank in front of it' },
+    ],
+  },
+  {
+    id: 'seoul-sdf',
+    title: 'At Seoul Design Festival',
+    category: 'in-use',
+    slug: 'seunghun-sdf-seoul',
+    kind: 'showing',
+    originId: 'seoul-v1',
+    location: { lat: 37.5665, lng: 126.978, label: 'Seoul, Korea' },
+    maker: 'Seunghun LEE',
+    date: '2026-11',
+    description:
+      'Seoul Design Festival 2026 at COEX, 26 to 29 November, in half of a booth shared with TOSO. Eight Patternflows hung on the wall for visitors to play, run together with Patternflow Ensemble so their patterns could be switched all at once while they were introduced. A lot of people came by, and it was four days of explaining how it works and of meeting people.',
+    links: [
+      { href: 'https://www.instagram.com/p/DgTXBUSSGrv/', label: 'Eight units on Instagram' },
+      { href: 'https://github.com/engmung/patternflow-exhibition-2026/tree/main/ensemble', label: 'Patternflow Ensemble on GitHub' },
+    ],
+    images: [
+      { src: '/builds/sdf/playing.jpg', alt: 'A visitor turning the knobs of one of the Patternflows on the booth wall, the booth sign beside it saying in Korean that Patternflow is an LED synthesizer you play with light' },
+      { src: '/builds/sdf/hall.jpg', alt: 'COEX Hall A during Seoul Design Festival 2026, full of visitors between the exhibits' },
+      { src: '/builds/sdf/wall.jpg', alt: 'Eight Patternflows in white and black cases on the booth wall, beside a poster of the build map' },
+      { src: '/builds/sdf/booth.jpg', alt: "The shared booth from the aisle: TOSO's side on the left, the Patternflow wall on the right, visitors in between" },
+      { src: '/builds/sdf/inside.jpg', alt: 'A Patternflow case held open at the booth to show a visitor the board inside' },
+    ],
+  },
+  {
+    id: 'australia-zeddi',
+    title: 'Milled on a CNC',
+    category: 'builds',
+    slug: 'zeddi-australia',
+    kind: 'build',
+    location: { lat: -37.8136, lng: 144.9631, label: 'Melbourne, Australia' },
+    maker: 'zeddi',
+    date: '2026-12',
+    description:
+      'The PCB was redesigned single-sided and milled on a CNC instead of waiting for the ordered one, and it all works. The case was redrawn too, with the battery panel moved to the side.',
+    images: [
+      { src: '/builds/zeddi/front.jpg', alt: "zeddi's black Patternflow standing on a wooden table, four silver knobs beside a lattice of purple and blue diamonds on the panel" },
+    ],
+  },
 ];
 
 // One order for the text list and the globe's previous/next controls.

@@ -19,6 +19,14 @@ import styles from './GlobeViewer.module.css';
 // The selection lives in the app store rather than here, because on mobile the
 // viewer is only 44vh — far too little room for photos and a description — so
 // the Inside panel renders those as a card instead. See BuildCard.
+// What the hero's globe is, said over it: on a desktop it is half the first
+// screen, and "Click a marker" alone did not say a marker is a Patternflow
+// someone built. Counted from every hand-built pin (including hardware
+// projects, excluding in-use showings) so it agrees with the wall beside it:
+// 26 in 15 countries on 13 December 2026. It says "made" and leaves "by hand"
+// to the wall.
+const HAND_BUILT = builds.filter((build) => build.kind === 'build' && build.category !== 'in-use');
+
 export default function GlobeViewer() {
   const { selectedId, select: selectBuild, visibleBuilds } = useBuildSelection();
   // On the hero the globe stands in for the product shot: no filters, and a
@@ -99,6 +107,11 @@ export default function GlobeViewer() {
       {/* Swapped in CSS rather than by measuring the viewport, so the server
           and the client render the same thing. */}
       <div className={`${styles.hint} ${hasSelected || selectedId ? styles.hintHidden : ''}`}>
+        {onHero && (
+          <span className={styles.hintLead}>
+            Where {HAND_BUILT.length} Patternflows were made
+          </span>
+        )}
         <span className={styles.hintPointer}>Click a marker to explore</span>
         <span className={styles.hintTouch}>Tap a marker to explore</span>
       </div>
