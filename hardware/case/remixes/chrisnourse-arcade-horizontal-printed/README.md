@@ -95,7 +95,7 @@ The numbers match the callouts above.
 | 3 | Adafruit MatrixPortal S3 ([5778](https://www.adafruit.com/product/5778)) | 1 | stuck across the panel's centre bar with the hook-and-loop pad; HUB75 ribbon to the panel's input |
 | 8 | Adafruit I2C Quad Rotary Encoder breakout ([5752](https://www.adafruit.com/product/5752)) + 4 PEC11-pinout encoders | 1 | 6 mm D shafts, M7 bushings |
 | 9 | Sanwa OBSF-30 | 1 | snap-in, 30 mm hole |
-| 11 | Flanged panel-mount USB-C extension | 1 | 37 mm flange, M3 nuts 28 mm apart, 8.3 mm thick, USB-C plug on a lead of 250 mm or more |
+| 11 | Flanged panel-mount USB-C extension | 1 | 37 mm flange, M3 nuts 28 mm apart, 8.3 mm thick, USB-C plug on a lead of 300 mm or more |
 | — | STEMMA QT cable, 300 mm | 1 | encoder board → MatrixPortal at the panel centre |
 | — | HUB75 ribbon (16-pin IDC) | 1 | MatrixPortal → panel input; usually supplied with the panel |
 | — | Two-wire button lead | 1 | quick-disconnects at the switch; an inline 2-pin connector lets the tower unplug |
@@ -206,7 +206,7 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 
 | Check | Assumed | If yours differs |
 |---|---|---|
-| Cable lengths from the tower to the panel centre | USB-C socket lead ≥ 250 mm, QT cable 300 mm, button leads ≥ 300 mm | buy longer, or move the window with `display_frame` · `window_x0`, `window_x1` |
+| Cable lengths from the tower to the panel centre | USB-C socket lead ≥ 300 mm (240 mm as routed), QT cable 300 mm (212 mm as routed), button leads ≥ 300 mm (252 mm as routed) | buy longer, or move the window with `display_frame` · `window_x0`, `window_x1` |
 | Panel power connector | not on the maker drawing; modelled on the centre bar below the MatrixPortal | nothing in the enclosure depends on it |
 | Panel depth, socket face to LED face | 13 mm (maker drawing) | `display_frame` · `panel_t` |
 | Depth of the panel's M3 sockets | at least 4 mm | use M3 × 8 if shallower |

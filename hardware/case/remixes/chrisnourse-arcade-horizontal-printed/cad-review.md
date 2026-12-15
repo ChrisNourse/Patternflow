@@ -194,4 +194,24 @@ Rear cover screws (owner request: the countersunk heads' edges showed on the rea
 
 The same edit found the cover's `tab_hole_x` still at 17 mm after the frame and tower went to 17.5. It is 17.5 now, so the two Ø7 access holes sit on the insert axes again. The assembly shows no printed part in a printed part and no screw in the cover (51 pairs, 274 checked, 0 unchecked). `stl/tower_rear_cover.stl` is exported again and closed. The two joint screws stay countersunk.
 
+
+Cable routes (owner request, SolidCraft 0.63.0 cable routes). Three routes in `assembly.scasm`, each with a swept cable body. Anchors sit on the part at each end and on the tower and frame between; every corner is rounded.
+
+| Route | Cable | From | To | Bend radius | Length as routed |
+|---|---|---|---|---|---|
+| USB-C lead | Ø4.5 | top of the socket's boot, going up | MatrixPortal USB-C, entering along the board | 20 mm | 239.5 mm |
+| STEMMA QT cable | Ø2.5 bundle | encoder board's upper QT connector, going up | MatrixPortal, tower-side edge above the USB-C port | 5 to 10 mm | 211.9 mm |
+| Button lead pair | Ø3 bundle | between the switch terminals | MatrixPortal, bottom edge | 8 to 10 mm | 251.7 mm |
+
+The three pass the tongue's 19.6 × 11.6 mm hole side by side along its height: button pair at z 92, USB-C at 98.55, QT at 105. Clearance, cable bodies against every printed part and every hardware body in the tower and behind the panel (17 pairs tested, 0 unchecked): no overlap, nothing nearer than 1.0 mm but each cable at its own connector. Cable to cable: no overlap, nothing nearer than 1.0 mm. Nearest wall is the hole's rear edge, 1.3 mm from the USB-C lead and the button pair. The assembly's interference count is unchanged at 51 with 276 checked.
+
+Found while routing:
+- The first QT lane ran into the upper joint boss, which reaches 22 mm into the tower (x = 185.55). The lane moved out, and the cable now passes 3.2 mm clear of it.
+- A 250 mm USB-C lead has 10 mm to spare over the route, and the cover has to come away with the socket on it. The README asks for 300 mm.
+- The socket model's own 45 mm cable stub is suppressed in `usb_c_panel_mount_flanged.scprt`; the route is the cable now.
+
+Assumed, not measured: where the QT connector and the A2 and GND pads sit on the MatrixPortal (Adafruit's guide puts the QT connector on the USB-C edge and the A1 to A4 pads along the bottom, with no dimensions), the direction the QT plug enters on both boards, and the cable diameters. Adafruit's board file gives the MatrixPortal as 63.5 × 44.45 mm with the USB-C port low on its edge; the model is 66 × 45.8 with the port centred. Not corrected here. The routes do not model the plugs, the quick-disconnects or the inline connector, and they show a tidy lay with no slack.
+
+Sketch audit (mechanical-engineer-skills 1.2.4): `assembly.scasm` is flagged for the three cable bodies, which SolidCraft only makes in the top assembly and which have no sketch by construction. `usb_c_panel_mount_flanged.scprt` (eight primitives) and `tower_rear_cover.scprt` (twelve points fixed by expressions, no driving dimension) fail as they did before this work.
+
 Not checked: physical fit, strength, any slicer preview.
