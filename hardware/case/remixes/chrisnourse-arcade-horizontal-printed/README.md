@@ -81,8 +81,8 @@ The numbers match the callouts above.
 
 | # | Part | Qty | Size (mm) | Volume |
 |:---:|---|:---:|---|---:|
-| 1 | [`display_frame`](stl/display_frame.stl) | 1 | 349 × 167 × 37 with the joint tabs | 265 cm³ |
-| 4 | [`control_tower`](stl/control_tower.stl) | 1 | 73 × 80 × 182 | 224 cm³ |
+| 1 | [`display_frame`](stl/display_frame.stl) | 1 | 351 × 167 × 37 with the joint tabs | 265 cm³ |
+| 4 | [`control_tower`](stl/control_tower.stl) | 1 | 73 × 80 × 182 | 234 cm³ |
 | 5 | [`tower_rear_cover`](stl/tower_rear_cover.stl) | 1 | 59 × 176 × 3 | 31 cm³ |
 | 6 | [`left_foot`](stl/left_foot.stl) | 1 | 30 × 110 × 15 | 48 cm³ |
 | 7 | [`knob`](stl/knob.stl) | 4 | Ø16 × 16 | 2.6 cm³ |
@@ -142,7 +142,7 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 
 | Part | Face on the bed | Watch for |
 |---|---|---|
-| `display_frame` | rear wall | 349 × 167 mm footprint with the joint tabs; one 24 mm bridge over the cable slot; a 0.2 mm bridge layer in each screw counterbore that the screw pushes through |
+| `display_frame` | rear wall | 351 × 167 mm footprint with the joint tabs; one 24 mm bridge over the cable slot; a 0.2 mm bridge layer in each screw counterbore that the screw pushes through |
 | `control_tower` | deck (top) | 182 mm tall on a 70 × 80 mm base |
 | `tower_rear_cover` | outer face | flat plate |
 | `left_foot` | desk face | 0.2 mm bridge layers in the two counterbores |
@@ -206,7 +206,7 @@ Every STL is already in print orientation. **No part needs supports.** Settings 
 
 | Check | Assumed | If yours differs |
 |---|---|---|
-| Cable lengths from the tower to the panel centre | USB-C socket lead ≥ 300 mm (240 mm as routed), QT cable 300 mm (212 mm as routed), button leads ≥ 300 mm (252 mm as routed) | buy longer, or move the window with `display_frame` · `window_x0`, `window_x1` |
+| Cable lengths from the tower to the panel centre | USB-C socket lead ≥ 300 mm (240 mm as routed), QT cable 300 mm (212 mm as routed), button leads ≥ 300 mm (251 mm as routed) | buy longer, or move the window with `display_frame` · `window_x0`, `window_x1` |
 | Panel power connector | not on the maker drawing; modelled on the centre bar below the MatrixPortal | nothing in the enclosure depends on it |
 | Panel depth, socket face to LED face | 13 mm (maker drawing) | `display_frame` · `panel_t` |
 | Depth of the panel's M3 sockets | at least 4 mm | use M3 × 8 if shallower |
@@ -245,8 +245,15 @@ A button on the front face is pushed horizontally about 10 cm above the desk, so
 | Tower deck junction and post corners | 2.0 mm | |
 | Tower rear cover | 1.5 mm corners, 0.8 mm chamfer | flush in a 3 mm recess with 0.2 mm clearance |
 | Frame joint tabs | 3 mm end corners, 2 mm roots at the wall, 1.5 mm root on the front face | no sharp turn for the printer at the ends; no sharp corner where the tab leaves the wall |
-| Tower tab slots | 0.8 mm rear corners, 2–2.4 mm relief on the outer face | clears the tab's root radii and leads the tab in |
-| Tower joint bosses | 2 mm corners and front root, 45° root above, 45° underside | the underside is self-supporting in the deck-down print |
+| Tower tab slots | peaked roof with 45° flanks and a 0.8 mm tip, 0.8 mm rear corner at the deck end, 2.4 mm relief on the outer face | the relief clears the tab's root radii and leads the tab in; the peak has no flat roof for the deck-down print to bridge |
+| Tower joint bosses | 2 mm corners and front root, 45° root above, underside 35° from vertical | the tower prints deck down with no support; at 45° each layer of the 21 mm ramp hung 0.2 mm past the one below, at 35° it is 0.14 mm |
+| Tower tongue | 2 mm chamfer on the deck side, 0.5 mm on the other three | leads the tongue into the frame's cable slot; the lip under the cable hole is 2.6 mm, so the big chamfer ends on a 0.6 mm land |
+| Tower cable hole | 45° top corners and a 4 mm flat | the deck-down print bridges 4 mm there, where the square hole asked for 11.6 |
+| Tower encoder holes | flat roof 0.1 mm above the Ø7.5 circle, between 45° flanks | the bushing still fits the circle; the print bridges 2.9 mm instead of closing a round roof |
+| Tower rear face beside the cover | 0.4 mm chamfer | the corner round leaves a flat 0.8 mm wide there, and the chamfer takes half of it |
+| Frame front rim, inner edge | 0.5 mm chamfer | the edge beside the panel is the one a hand finds |
+| Frame rear openings: vents and service window | 1 mm corners, 0.6 mm chamfer on the bed side | the bed edge of an opening prints with a burr otherwise |
+| Knob rims | 0.6 mm chamfer on the face, 0.5 mm underneath | the flutes are cut after the chamfers; their ridges stay square for grip |
 
 </details>
 
